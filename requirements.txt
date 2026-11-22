@@ -1,0 +1,7 @@
+# PyTorch + CUDA come preinstalled on Kaggle/Colab -- do NOT reinstall torch there.
+transformers==4.57.1
+huggingface_hub==0.36.2
+datasets>=3,<5
+numpy
+pandas
+matplotlib

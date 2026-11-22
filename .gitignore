@@ -1,0 +1,19 @@
+# course data repo and anything large must never be committed
+atml-pa4-datasets/
+../atml-pa4-datasets/
+data/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.npy
+*.npz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# smoke-test outputs
+results/*_smoke/
+# per-condition raw JSONs are small enough to commit; uncomment to ignore them instead
+# results/task1/conditions/
