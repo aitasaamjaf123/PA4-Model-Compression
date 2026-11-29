@@ -10,16 +10,16 @@ DATA_DIR="$WORK/atml-pa4-datasets"
 if [ ! -d "$DATA_DIR/.git" ]; then git clone "$DATA_REPO_URL" "$DATA_DIR"; else echo "data repo already present: $DATA_DIR"; fi
 
 # 2) pinned libs. torch / CUDA are NOT touched (Kaggle ships a matching build).
-python -m pip install -q "transformers==4.57.1" "huggingface_hub==0.36.2" "datasets>=3,<5" scipy pandas matplotlib
+python -m pip install -q "transformers==4.57.1" "huggingface_hub==0.36.2" "datasets>=3,<5" scipy pandas matplotlib accelerate safetensors
 python - <<'PY'
 import torch, transformers, huggingface_hub
 print("torch", torch.__version__, "| cuda", torch.cuda.is_available(), "| transformers", transformers.__version__, "| hub", huggingface_hub.__version__)
 assert transformers.__version__ == "4.57.1" and huggingface_hub.__version__ == "0.36.2"
 PY
 
-# 3) materialise the public datasets (C4 streaming can take a while; it is cached under the data repo)
+# 3) public datasets
 cd "$DATA_DIR"
-if [ ! -f data/public_locked/wikitext2_test_windows_locked.jsonl.gz ] || [ ! -f data/public_locked/hellaswag_val_locked.jsonl.gz ] || [ ! -f data/public_locked/c4_validation_windows_locked.jsonl.gz ] || [ ! -f data/public_locked/c4_calibration_locked.jsonl.gz ]; then
+if [ ! -f data/public_locked/gsm8k_train_locked.jsonl.gz ] || [ ! -f data/public_locked/wikitext2_test_windows_locked.jsonl.gz ] || [ ! -f data/public_locked/hellaswag_val_locked.jsonl.gz ] || [ ! -f data/public_locked/c4_validation_windows_locked.jsonl.gz ] || [ ! -f data/public_locked/c4_calibration_locked.jsonl.gz ]; then
   python scripts/setup_data.py --public
 fi
 
