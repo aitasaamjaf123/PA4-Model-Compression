@@ -20,6 +20,16 @@ def run(cmd, cwd=None):
     print('$', ' '.join(map(str, cmd)), flush=True); subprocess.run(list(map(str, cmd)), cwd=cwd, check=True)
 
 
+def patch_bank_script():
+    """The dataset repo's bank generator passes generator=... to HF generate(), which transformers 4.57.1 rejects.
+    Patch (local clone only): seed the global RNGs with the SAME per-prompt seed instead. Idempotent."""
+    p = DATA_DIR / 'scripts/setup_data.py'; s = p.read_text()
+    old = "gen=torch.Generator(device='cuda').manual_seed(6304+10007*j+(0 if which=='teacher' else 123))"
+    if 'generator=gen,' not in s or old not in s: return
+    s = s.replace(old, "_s=6304+10007*j+(0 if which=='teacher' else 123);torch.manual_seed(_s);torch.cuda.manual_seed_all(_s)").replace('generator=gen,', '')
+    p.write_text(s); print('patched scripts/setup_data.py (generator= kwarg -> global seeding)')
+
+
 def setup():
     if not (DATA_DIR / '.git').exists(): run(['git', 'clone', DATA_URL, DATA_DIR])
     run([sys.executable, '-m', 'pip', 'install', '-q', 'transformers==4.57.1', 'huggingface_hub==0.36.2', 'datasets>=3,<5', 'scipy', 'pandas', 'matplotlib', 'accelerate', 'safetensors'])
@@ -28,6 +38,7 @@ def setup():
     run([sys.executable, '-c', chk])
     pub = DATA_DIR / 'data/public_locked/gsm8k_train_locked.jsonl.gz'
     if not pub.exists(): run([sys.executable, 'scripts/setup_data.py', '--public'], cwd=DATA_DIR)
+    patch_bank_script()
     if not (DATA_DIR / 'data/prefix_banks/prefix_banks_locked.jsonl.gz').exists(): run([sys.executable, 'scripts/setup_data.py', '--prefix-banks'], cwd=DATA_DIR)
     run([sys.executable, 'scripts/check_setup.py'], cwd=DATA_DIR) if (DATA_DIR / 'scripts/check_setup.py').exists() else None
 
