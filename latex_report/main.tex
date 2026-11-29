@@ -1,0 +1,166 @@
+\documentclass{article}
+
+% \usepackage{neurips_2026}              % submission (anonymous)
+% \usepackage[preprint]{neurips_2026}    % preprint
+\usepackage[final]{neurips_2026}         % camera-ready / final
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{placeins}
+\usepackage{adjustbox}
+
+% Tight, NeurIPS-compliant float spacing
+\captionsetup{font=footnotesize, skip=3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% Relax LaTeX float ratios so single-column pages mix text and tables cleanly
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{6}
+
+\makeatletter
+\def\@trackname{}
+\makeatother
+
+\title{Model Compression, Efficient Attention, and Speculative Decoding in Large Language Models}
+
+\author{
+    Muhammad Aitasaam Rana \\
+    Roll Number: 28100374 \\
+    \texttt{28100374@lums.edu.pk} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% [WRITE YOUR ABSTRACT HERE — summarize Tasks 1-3 concisely, then keep the GitHub link at the very end]
+Code and machine-readable results for all experiments are available at:
+\url{https://github.com/aitasaamjaf123/PA4-Model-Compression}.
+\end{abstract}
+
+\section{Introduction}
+% [WRITE YOUR INTRODUCTION HERE — brief motivation for post-training LLM efficiency across weights, context memory, and decoding]
+
+\section{Experimental Setup and Methods}
+% [WRITE YOUR SETUP/METHODS HERE — shared conventions (seed 6304, hardware, checkpoints, datasets) + brief design summaries for P3 (OWL-Wanda), Q3 (sensitivity-guided mixed precision), and B3 (controlled MQAR intervention)]
+
+\FloatBarrier
+\section{Results and Analysis}
+
+% =====================================================================================================
+% TASK 1: MODEL COMPRESSION
+% =====================================================================================================
+\subsection{Task 1: Model Compression (Pruning and Quantization)}
+\label{sec:task1}
+
+% [WRITE PARAGRAPH 1 HERE: Discuss P1 vs P2 vs 2:4 pruning and Q1 vs Q2 quantization in Table~\ref{tab:t1-main} (RQ1 & RQ3)]
+\input{results/task1/tab_t1_main.tex}
+
+% [WRITE PARAGRAPH 2 HERE: Discuss P3 (OWL-Wanda) and Q3 (mixed precision) matched-budget comparisons and bootstrap CIs in Table~\ref{tab:t1-paired} and Fig.~\ref{fig:t1-maps} (RQ2 & RQ3)]
+\input{results/task1/tab_t1_paired.tex}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task1/fig_t1_maps.pdf}
+\caption{\textbf{Sensitivity probes and final allocations over layers (x) and projection types (y).} Top (P3): outlier ratio $D$ (share of Wanda scores above $M\times$ the projection mean), and the resulting per-projection sparsity at the 50\% and 75\% global targets (every unit within $[0.10,0.85]$; total zeroed eligible weights equal to P1/P2). Bottom (Q3): $\log_{10}$ calibration output error of each AWQ-quantized projection at 2~bit, and the bit maps under the Q2-INT4 and Q2-INT3 packed-byte budgets.}
+\label{fig:t1-maps}
+\end{figure}
+
+% [WRITE PARAGRAPH 3 HERE: Discuss calibration output error vs. held-out quality and dev-set selection transfer in Fig.~\ref{fig:t1-calib} and Table~\ref{tab:t1-transfer}]
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task1/fig_t1_calib_vs_heldout.pdf}
+\caption{\textbf{Calibration layer-output error vs.\ held-out quality} for all 17 compressed conditions (circles: pruning, squares: quantization). Rank correlations are in Table~\ref{tab:t1-transfer}.}
+\label{fig:t1-calib}
+\end{figure}
+
+\input{results/task1/tab_t1_transfer.tex}
+
+% [WRITE PARAGRAPH 4 HERE: Discuss theoretical packed/sparse storage vs. dense FP16 latency/memory and calibration costs in Table~\ref{tab:t1-resources}, plus qualitative cases in Table~\ref{tab:t1-qualitative} (RQ4)]
+\input{results/task1/tab_t1_resources.tex}
+
+\input{results/task1/tab_t1_qualitative.tex}
+
+\FloatBarrier
+% =====================================================================================================
+% TASK 2: EFFICIENT ATTENTION AND CONTEXT MEMORY
+% =====================================================================================================
+\subsection{Task 2: Efficient Attention and Context Memory}
+\label{sec:task2}
+
+% [WRITE TASK 2 PROSE + INPUT TASK 2 TABLES/FIGURES HERE (Parts A, B, and C)]
+
+\FloatBarrier
+% =====================================================================================================
+% TASK 3: POLICY DISTILLATION AND SPECULATIVE DECODING
+% =====================================================================================================
+\subsection{Task 3: Policy Distillation and Speculative Decoding}
+\label{sec:task3}
+
+% [WRITE TASK 3 PROSE + INPUT TASK 3 TABLES/FIGURES HERE]
+
+\FloatBarrier
+\section{Conclusion}
+% [WRITE YOUR CONCLUSION HERE]
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+
+% =====================================================================================================
+% APPENDIX: SUPPLEMENTARY MATERIAL (Excluded from the 8-page limit)
+% =====================================================================================================
+\section{Task 1: Supplementary Material}
+\label{app:task1}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task1/fig_t1_quality_curves_app.pdf}
+\caption{\textbf{Quality vs.\ resources, pruning separated from quantization.} Top: P1/P2/P3 and 2:4 vs.\ eligible-weight sparsity. Bottom: Q1/Q2/Q3 vs.\ packed model size including scale/zero-point metadata. HellaSwag acc\_norm on the first 512 examples (available for every condition).}
+\label{fig:t1-curves}
+\end{figure}
+
+\input{results/task1/tab_t1_structured_app.tex}   % Step 8: 2:4 vs unstructured
+\input{results/task1/tab_t1_p3grid_app.tex}       % Step 4/9: retained tuning grid, selection effort
+\input{results/task1/tab_t1_q3alloc_app.tex}      % Step 7: exact bit assignment summary
+\input{results/task1/tab_t1_rq1_app.tex}          % Research Question 1: magnitude vs activation vs impact
+\input{results/task1/tab_t1_qual_full_app.tex}    % candidate scores for the fixed qualitative cases
+
+\FloatBarrier
+
+\section{Task 2: Supplementary Material}
+\label{app:task2}
+% [ADD TASK 2 SUPPLEMENTARY TABLES/FIGURES HERE IF NEEDED]
+
+\FloatBarrier
+
+\section{Task 3: Supplementary Material}
+\label{app:task3}
+% [ADD TASK 3 SUPPLEMENTARY TABLES/FIGURES HERE IF NEEDED]
+
+\FloatBarrier
+
+\end{document}

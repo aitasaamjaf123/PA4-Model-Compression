@@ -1,0 +1,64 @@
+{
+ "b3_cfg": {
+  "w_local": 8,
+  "d_phi": 16
+ },
+ "preset": "linear",
+ "theory_T256": [
+  {
+   "kind": "dense",
+   "T": 256,
+   "params": 462592,
+   "state_bytes_per_layer_fp32": 262144,
+   "explicit_pairs_per_layer": 131584,
+   "mean_accessible_positions_per_query": 128.5,
+   "max_accessible_positions": 256,
+   "receptive_field_2layers": 255,
+   "param_ratio_vs_dense": 1.0
+  },
+  {
+   "kind": "window",
+   "T": 256,
+   "params": 462592,
+   "state_bytes_per_layer_fp32": 65536,
+   "explicit_pairs_per_layer": 57472,
+   "mean_accessible_positions_per_query": 56.125,
+   "max_accessible_positions": 64,
+   "receptive_field_2layers": 126,
+   "param_ratio_vs_dense": 1.0
+  },
+  {
+   "kind": "dilated",
+   "T": 256,
+   "params": 462592,
+   "state_bytes_per_layer_fp32": 162304,
+   "explicit_pairs_per_layer": 45376,
+   "mean_accessible_positions_per_query": 44.3125,
+   "max_accessible_positions": 253,
+   "receptive_field_2layers": 255,
+   "param_ratio_vs_dense": 1.0
+  },
+  {
+   "kind": "linear",
+   "T": 256,
+   "params": 462592,
+   "state_bytes_per_layer_fp32": 16896,
+   "explicit_pairs_per_layer": 33280,
+   "mean_accessible_positions_per_query": 128.5,
+   "max_accessible_positions": 256,
+   "receptive_field_2layers": 255,
+   "param_ratio_vs_dense": 1.0
+  },
+  {
+   "kind": "b3",
+   "T": 256,
+   "params": 466768,
+   "state_bytes_per_layer_fp32": 16640,
+   "explicit_pairs_per_layer": 41360,
+   "mean_accessible_positions_per_query": 128.5,
+   "max_accessible_positions": 256,
+   "receptive_field_2layers": 255,
+   "param_ratio_vs_dense": 1.0090273934698395
+  }
+ ]
+}

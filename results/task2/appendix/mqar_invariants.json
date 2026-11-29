@@ -1,0 +1,178 @@
+{
+ "train_generator": {
+  "near_K4": {
+   "n_queries": 800,
+   "min": 3,
+   "max": 63,
+   "frac_not_div4": 0.75625,
+   "n_unique": 61
+  },
+  "near_K8": {
+   "n_queries": 1600,
+   "min": 3,
+   "max": 63,
+   "frac_not_div4": 0.765,
+   "n_unique": 61
+  },
+  "near_K16": {
+   "n_queries": 3200,
+   "min": 3,
+   "max": 63,
+   "frac_not_div4": 0.7790625,
+   "n_unique": 61
+  },
+  "far_K4": {
+   "n_queries": 800,
+   "min": 128,
+   "max": 250,
+   "frac_not_div4": 0.775,
+   "n_unique": 123
+  },
+  "far_K8": {
+   "n_queries": 1600,
+   "min": 128,
+   "max": 250,
+   "frac_not_div4": 0.736875,
+   "n_unique": 123
+  },
+  "far_K16": {
+   "n_queries": 3200,
+   "min": 128,
+   "max": 250,
+   "frac_not_div4": 0.75625,
+   "n_unique": 123
+  },
+  "mixed_K4": {
+   "n_queries": 800,
+   "min": 3,
+   "max": 250,
+   "frac_not_div4": 0.74125,
+   "n_unique": 236
+  },
+  "mixed_K8": {
+   "n_queries": 1600,
+   "min": 3,
+   "max": 250,
+   "frac_not_div4": 0.7425,
+   "n_unique": 248
+  },
+  "mixed_K16": {
+   "n_queries": 3200,
+   "min": 3,
+   "max": 250,
+   "frac_not_div4": 0.75875,
+   "n_unique": 247
+  }
+ },
+ "frozen": {
+  "development_near_K4": {
+   "n_sequences": 256,
+   "n_queries": 1024,
+   "min": 3,
+   "max": 63
+  },
+  "development_far_K4": {
+   "n_sequences": 256,
+   "n_queries": 1024,
+   "min": 128,
+   "max": 250
+  },
+  "development_mixed_K4": {
+   "n_sequences": 256,
+   "n_queries": 1024,
+   "min": 5,
+   "max": 250
+  },
+  "development_near_K8": {
+   "n_sequences": 256,
+   "n_queries": 2048,
+   "min": 3,
+   "max": 63
+  },
+  "development_far_K8": {
+   "n_sequences": 256,
+   "n_queries": 2048,
+   "min": 128,
+   "max": 250
+  },
+  "development_mixed_K8": {
+   "n_sequences": 256,
+   "n_queries": 2048,
+   "min": 5,
+   "max": 250
+  },
+  "development_near_K16": {
+   "n_sequences": 256,
+   "n_queries": 4096,
+   "min": 3,
+   "max": 63
+  },
+  "development_far_K16": {
+   "n_sequences": 256,
+   "n_queries": 4096,
+   "min": 128,
+   "max": 250
+  },
+  "development_mixed_K16": {
+   "n_sequences": 256,
+   "n_queries": 4096,
+   "min": 5,
+   "max": 250
+  },
+  "test_near_K4": {
+   "n_sequences": 1024,
+   "n_queries": 4096,
+   "min": 3,
+   "max": 63
+  },
+  "test_far_K4": {
+   "n_sequences": 1024,
+   "n_queries": 4096,
+   "min": 128,
+   "max": 250
+  },
+  "test_mixed_K4": {
+   "n_sequences": 1024,
+   "n_queries": 4096,
+   "min": 3,
+   "max": 250
+  },
+  "test_near_K8": {
+   "n_sequences": 1024,
+   "n_queries": 8192,
+   "min": 3,
+   "max": 63
+  },
+  "test_far_K8": {
+   "n_sequences": 1024,
+   "n_queries": 8192,
+   "min": 128,
+   "max": 250
+  },
+  "test_mixed_K8": {
+   "n_sequences": 1024,
+   "n_queries": 8192,
+   "min": 3,
+   "max": 250
+  },
+  "test_near_K16": {
+   "n_sequences": 1024,
+   "n_queries": 16384,
+   "min": 3,
+   "max": 63
+  },
+  "test_far_K16": {
+   "n_sequences": 1024,
+   "n_queries": 16384,
+   "min": 128,
+   "max": 250
+  },
+  "test_mixed_K16": {
+   "n_sequences": 1024,
+   "n_queries": 16384,
+   "min": 3,
+   "max": 250
+  }
+ },
+ "status": "all invariants passed"
+}

@@ -1,0 +1,9 @@
+dtype,backend,forward,forward_backward
+fp16,FLASH_ATTENTION,unsupported: No available kernel. Aborting execution.,unsupported: No available kernel. Aborting execution.
+fp16,EFFICIENT_ATTENTION,supported,supported
+fp16,CUDNN_ATTENTION,unsupported: No available kernel. Aborting execution.,unsupported: No available kernel. Aborting execution.
+fp16,MATH,supported,supported
+fp32,FLASH_ATTENTION,unsupported: No available kernel. Aborting execution.,unsupported: No available kernel. Aborting execution.
+fp32,EFFICIENT_ATTENTION,supported,supported
+fp32,CUDNN_ATTENTION,unsupported: No available kernel. Aborting execution.,unsupported: No available kernel. Aborting execution.
+fp32,MATH,supported,supported

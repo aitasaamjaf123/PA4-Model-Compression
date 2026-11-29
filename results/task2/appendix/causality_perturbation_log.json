@@ -1,0 +1,66 @@
+[
+ {
+  "method": "dense",
+  "dtype": "fp16",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ },
+ {
+  "method": "tiled",
+  "dtype": "fp16",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ },
+ {
+  "method": "tiled_64",
+  "dtype": "fp16",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ },
+ {
+  "method": "sdpa",
+  "dtype": "fp16",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ },
+ {
+  "method": "dense",
+  "dtype": "fp32",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ },
+ {
+  "method": "tiled",
+  "dtype": "fp32",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ },
+ {
+  "method": "tiled_64",
+  "dtype": "fp32",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ },
+ {
+  "method": "sdpa",
+  "dtype": "fp32",
+  "L": 512,
+  "perturbed_from": 257,
+  "max_change_at_positions_le_i": 0.0,
+  "passed": true
+ }
+]

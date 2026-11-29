@@ -1,0 +1,14 @@
+{
+ "comparator": "linear",
+ "comparator_state_bytes_per_layer": 16896,
+ "b3_state_bytes_per_layer": 16640,
+ "b3_recurrent_bytes": 8448,
+ "b3_local_buffer_bytes": 8192,
+ "dense_params": 462592,
+ "b3_params": 466768,
+ "param_ratio": 1.0090273934698395,
+ "w_local": 8,
+ "d_phi": 16,
+ "requested_user_config_w32_dphi24_bytes": 45440,
+ "note": "State = fp32 recurrent (S,z) + fp32 local K/V ring buffer. (W_local=32,d_phi=24) needs 45,440 B > 16,896 B (linear comparator), hence the preset."
+}

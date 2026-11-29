@@ -1,0 +1,17 @@
+\begin{table}[t]\centering\scriptsize
+\begin{tabular}{llll}
+\toprule
+dtype & backend & forward & forward\_backward \\
+\midrule
+fp16 & FLASH\_ATTENTION & unsupported: No available kernel. Aborting execution. & unsupported: No available kernel. Aborting execution. \\
+fp16 & EFFICIENT\_ATTENTION & supported & supported \\
+fp16 & CUDNN\_ATTENTION & unsupported: No available kernel. Aborting execution. & unsupported: No available kernel. Aborting execution. \\
+fp16 & MATH & supported & supported \\
+fp32 & FLASH\_ATTENTION & unsupported: No available kernel. Aborting execution. & unsupported: No available kernel. Aborting execution. \\
+fp32 & EFFICIENT\_ATTENTION & supported & supported \\
+fp32 & CUDNN\_ATTENTION & unsupported: No available kernel. Aborting execution. & unsupported: No available kernel. Aborting execution. \\
+fp32 & MATH & supported & supported \\
+\bottomrule
+\end{tabular}
+\caption{Forced-backend support probe (B=2,H=4,L=1024,d=64).}
+\end{table}

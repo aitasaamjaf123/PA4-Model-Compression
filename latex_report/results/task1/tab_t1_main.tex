@@ -1,0 +1,41 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{Task~1 quality and storage of all compression conditions} (\texttt{Qwen2.5-1.5B}, zero-shot; $N{=}50{,}000$ scored tokens per perplexity suite). Size: stored MiB under the sparse-16 format (P*, 2:4) or packed format incl.\ scales/zero-points (Q*); FP16 is dense. $\Delta$ = paired change from FP16 (PPL: absolute; HellaSwag: acc\_norm in pp on the common subset). Conditions with $n{=}512$ use the diagnostic subset; FP16 on those 512 examples has acc\_norm 58.4\%. All results are dense FP16 execution of zero-masked / fake-quantized weights.}
+\label{tab:t1-main}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \textbf{Size} & \textbf{Wiki} & \textbf{$\Delta$Wiki} & \textbf{C4} & \textbf{$\Delta$C4} & \textbf{HS} & \textbf{HS} & \textbf{HS} & \textbf{$\Delta$HS} \\
+\textbf{Condition} & \textbf{(MiB)} & \textbf{PPL} & \textbf{PPL} & \textbf{PPL} & \textbf{PPL} & $n$ & \textbf{acc} & \textbf{acc\_n} & \textbf{acc\_n} \\
+\midrule
+FP16 & 2\,944 & 16.11 & --- & 14.96 & --- & 2000 & 50.4 & 69.4 & --- \\
+\midrule
+P1 mag. 25\% & 2\,476 & 21.33 & $+$5.22 & 17.99 & $+$3.02 & 512 & 45.1 & 58.8 & $+$0.39 \\
+P1 mag. 50\% & 1\,851 & 127.8 & $+$111.7 & 102.5 & $+$87.49 & 2000 & 32.5 & 39.9 & $-$29.55 \\
+P1 mag. 75\% & 1\,226 & $1.6{\times}10^{6}$ & $+1.6{\times}10^{6}$ & $1.2{\times}10^{6}$ & $+1.2{\times}10^{6}$ & 512 & 27.9 & 27.7 & $-$30.66 \\
+\midrule
+P2 Wanda 25\% & 2\,476 & 16.55 & $+$0.44 & 15.39 & $+$0.43 & 512 & 46.9 & 59.2 & $+$0.78 \\
+P2 Wanda 50\% & 1\,851 & 25.49 & $+$9.39 & 21.22 & $+$6.26 & 2000 & 42.8 & 58.1 & $-$11.35 \\
+P2 Wanda 75\% & 1\,226 & $6.4{\times}10^{4}$ & $+6.4{\times}10^{4}$ & $5.2{\times}10^{4}$ & $+5.2{\times}10^{4}$ & 512 & 27.3 & 29.9 & $-$28.52 \\
+\midrule
+P3 OWL-Wanda 50\% & 1\,851 & 25.28 & $+$9.17 & 21.08 & $+$6.12 & 2000 & 42.2 & 58.1 & $-$11.25 \\
+P3 OWL-Wanda 75\% & 1\,226 & $2.6{\times}10^{4}$ & $+2.6{\times}10^{4}$ & 9862.7 & $+$9847.8 & 512 & 27.1 & 29.3 & $-$29.10 \\
+\midrule
+2:4 Wanda 50\% & 1\,851 & 68.03 & $+$51.92 & 51.44 & $+$36.48 & 512 & 35.2 & 44.5 & $-$13.87 \\
+\midrule
+Q1 INT8 & 1\,734 & 16.08 & $-$0.02 & 14.97 & $+$0.01 & 512 & 46.3 & 58.2 & $-$0.20 \\
+Q1 INT4 & 1\,109 & 18.90 & $+$2.79 & 16.73 & $+$1.77 & 2000 & 48.9 & 67.0 & $-$2.45 \\
+Q1 INT3 & 953 & 40.53 & $+$24.43 & 30.57 & $+$15.61 & 2000 & 40.7 & 56.1 & $-$13.25 \\
+\midrule
+Q2 INT8 & 1\,734 & 16.13 & $+$0.02 & 14.96 & $+$0.00 & 512 & 46.5 & 58.2 & $-$0.20 \\
+Q2 INT4 & 1\,109 & 17.66 & $+$1.56 & 16.00 & $+$1.03 & 2000 & 49.4 & 67.5 & $-$1.85 \\
+Q2 INT3 & 953 & 26.49 & $+$10.38 & 21.68 & $+$6.72 & 2000 & 43.9 & 60.1 & $-$9.30 \\
+\midrule
+Q3 INT4-budget & 1\,109 & 19.23 & $+$3.12 & 17.29 & $+$2.33 & 2000 & 47.9 & 65.5 & $-$3.85 \\
+Q3 INT3-budget & 953 & 103.1 & $+$86.98 & 74.16 & $+$59.20 & 2000 & 30.7 & 38.9 & $-$30.50 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

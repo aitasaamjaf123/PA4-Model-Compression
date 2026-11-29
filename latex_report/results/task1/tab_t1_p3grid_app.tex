@@ -1,0 +1,25 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{P3 development-set tuning grid} (mean NLL on the 32 C4-train development sequences; all grid points retained, selected setting in bold). Uniform Wanda (P2) reference: 2.837 (50\%) and 10.305 (75\%). No held-out data were used for selection.}
+\label{tab:t1-p3grid}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{ccrr}
+\toprule
+$M$ & $\lambda$ & \textbf{Dev NLL, 50\%} & \textbf{Dev NLL, 75\%} \\
+\midrule
+3 & 0.05 & 2.835 & 8.499 \\
+3 & 0.10 & 2.834 & 8.646 \\
+3 & 0.15 & 2.834 & 8.509 \\
+3 & 0.20 & 2.833 & \textbf{8.478} \\
+5 & 0.05 & 2.832 & 10.063 \\
+5 & 0.10 & 2.831 & 9.448 \\
+5 & 0.15 & 2.830 & 9.408 \\
+5 & 0.20 & 2.830 & 9.477 \\
+7 & 0.05 & 2.834 & 10.291 \\
+7 & 0.10 & 2.831 & 10.222 \\
+7 & 0.15 & 2.830 & 10.186 \\
+7 & 0.20 & \textbf{2.829} & 10.480 \\
+\bottomrule
+\end{tabular}
+\end{table}

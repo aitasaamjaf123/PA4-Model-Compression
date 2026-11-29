@@ -1,0 +1,1 @@
+{"n_unique_params": 1543714304, "n_eligible": 1310195712, "n_excluded": 233518592, "n_units": 196, "tie_word_embeddings_config": true, "tied_storage_shared": true, "embed_params": 233373696, "lm_head_params": 233373696, "bias_params": 57344, "norm_params": 87552, "naive_count_without_dedup": 1777088000, "expected_eligible": 1310195712, "assertions_passed": true}

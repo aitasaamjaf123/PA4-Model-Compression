@@ -1,0 +1,9 @@
+{
+ "window_blocked_vs_masked_maxerr": 0.0,
+ "linear_chunked_vs_recurrence_maxerr": 3.5762786865234375e-07,
+ "gated_chunked_vs_recurrence_maxerr": 4.172325134277344e-07,
+ "causal_dense_maxchange": 0.0,
+ "causal_window_maxchange": 0.0,
+ "causal_dilated_maxchange": 0.0,
+ "causal_linear_maxchange": 0.0
+}

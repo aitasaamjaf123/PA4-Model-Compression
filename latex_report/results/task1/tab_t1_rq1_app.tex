@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{Magnitude vs.\ activation-aware ranking by projection type} (mean over the 28 layers). Overlap: share of the 50\% magnitude-pruned weights that Wanda also prunes; corr.: correlation between mean $|W|$ per input channel and calibration activation norm $\|X_j\|_2$; max/mean: ratio of largest to mean activation norm over input channels; $D$: share of Wanda scores above $7\times$ their mean. Right: mean relative layer-output error $\|(W-\hat W)X\|_F/\|WX\|_F$ of P1 and P2.}
+\label{tab:t1-rq1}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr|rrrr}
+\toprule
+ & \multicolumn{4}{c|}{\textbf{Score statistics}} & \multicolumn{4}{c}{\textbf{Layer-output error}} \\
+\textbf{Proj.} & \textbf{Overlap (\%)} & \textbf{Corr.} & \textbf{Max/mean} & \textbf{$D$ (\%)} & \textbf{P1 50} & \textbf{P2 50} & \textbf{P1 75} & \textbf{P2 75} \\
+\midrule
+q & 88.8 & -0.42 & 19 & 0.66 & 0.262 & 0.140 & 0.486 & 0.293 \\
+k & 89.4 & -0.06 & 19 & 0.86 & 0.199 & 0.111 & 0.393 & 0.238 \\
+v & 89.4 & -0.37 & 19 & 0.65 & 0.253 & 0.162 & 0.446 & 0.342 \\
+o & 86.1 & -0.41 & 9 & 0.27 & 0.297 & 0.185 & 0.519 & 0.380 \\
+gate & 94.3 & +0.18 & 17 & 0.42 & 0.176 & 0.112 & 0.408 & 0.228 \\
+up & 93.8 & -0.66 & 17 & 0.14 & 0.289 & 0.212 & 0.516 & 0.426 \\
+down & 89.7 & -0.32 & 109 & 0.15 & 0.234 & 0.181 & 0.443 & 0.369 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

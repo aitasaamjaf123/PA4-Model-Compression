@@ -1,0 +1,38 @@
+{
+ "fp16": {
+  "FLASH_ATTENTION": {
+   "forward": "unsupported: No available kernel. Aborting execution.",
+   "forward_backward": "unsupported: No available kernel. Aborting execution."
+  },
+  "EFFICIENT_ATTENTION": {
+   "forward": "supported",
+   "forward_backward": "supported"
+  },
+  "CUDNN_ATTENTION": {
+   "forward": "unsupported: No available kernel. Aborting execution.",
+   "forward_backward": "unsupported: No available kernel. Aborting execution."
+  },
+  "MATH": {
+   "forward": "supported",
+   "forward_backward": "supported"
+  }
+ },
+ "fp32": {
+  "FLASH_ATTENTION": {
+   "forward": "unsupported: No available kernel. Aborting execution.",
+   "forward_backward": "unsupported: No available kernel. Aborting execution."
+  },
+  "EFFICIENT_ATTENTION": {
+   "forward": "supported",
+   "forward_backward": "supported"
+  },
+  "CUDNN_ATTENTION": {
+   "forward": "unsupported: No available kernel. Aborting execution.",
+   "forward_backward": "unsupported: No available kernel. Aborting execution."
+  },
+  "MATH": {
+   "forward": "supported",
+   "forward_backward": "supported"
+  }
+ }
+}

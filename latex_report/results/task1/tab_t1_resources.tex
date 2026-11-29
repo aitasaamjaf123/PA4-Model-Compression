@@ -1,0 +1,29 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{Theoretical vs.\ measured resource use} (Tesla T4, batch 1, 5 timed repetitions after 2 warm-ups, CUDA-synchronized). Size = stored bytes under the sparse-16 (mask bit + FP16 nonzeros) or packed (incl.\ metadata) model, ratio relative to dense FP16 (2{,}944\,MiB; tied embedding counted once). Compress = compression time (P3 includes its tuning grid; Q2/Q3 include AWQ scale search, the first Q2 run also the equivalence check). Peak = peak allocated GPU memory over prefill/decode; prefill 512/2{,}048 tokens; decode = 64-token greedy decode. All conditions run as dense FP16 (no sparse/low-bit kernels), so latency and memory are unchanged. Selection/calibration effort: calibration activation capture 15.2\,s; Wanda score statistics 5.4\,s; P3 tuning (12 dev-set grid points, dev-set perplexity evaluations) 185\,s / 182\,s (50\% / 75\%); Q3 sensitivity table 23.2\,s and greedy allocation 0.33\,s / 0.23\,s (INT4 / INT3).}
+\label{tab:t1-resources}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ & & \textbf{Stored} & \textbf{Size} & \textbf{Compress} & \textbf{Peak} & \textbf{Prefill} & \textbf{Prefill} & \textbf{Decode} & \textbf{Decode} \\
+\textbf{Condition} & \textbf{Format} & \textbf{(MiB)} & \textbf{ratio} & \textbf{(s)} & \textbf{(MiB)} & \textbf{512 (ms)} & \textbf{2048 (ms)} & \textbf{(ms/tok)} & \textbf{vs FP16} \\
+\midrule
+FP16 & dense FP16 & 2\,944 & 1.000 & 0.0 & 3\,535 & 136 & 853 & 35.4 & 1.00 \\
+\midrule
+P2 Wanda 50\% & sparse-16 & 1\,851 & 0.629 & 8.9 & 3\,535 & 130 & 828 & 36.5 & 1.03 \\
+P3 OWL-Wanda 50\% & sparse-16 & 1\,851 & 0.629 & 200.3 & 3\,535 & 129 & 833 & 35.8 & 1.01 \\
+2:4 Wanda 50\% & sparse-16 & 1\,851 & 0.629 & 17.8 & 3\,535 & 130 & 830 & 35.9 & 1.01 \\
+\midrule
+P2 Wanda 75\% & sparse-16 & 1\,226 & 0.416 & 9.0 & 3\,535 & 123 & 804 & 36.7 & 1.04 \\
+Q1 INT4 & packed INT & 1\,109 & 0.377 & 7.3 & 3\,535 & 136 & 853 & 36.1 & 1.02 \\
+Q2 INT4 & packed INT & 1\,109 & 0.377 & 25.8 & 3\,536 & 136 & 861 & 36.7 & 1.04 \\
+Q3 INT4-budget & packed INT & 1\,109 & 0.377 & 28.6 & 3\,536 & 136 & 858 & 36.1 & 1.02 \\
+\midrule
+Q2 INT3 & packed INT & 953 & 0.324 & 24.1 & 3\,536 & 136 & 850 & 36.8 & 1.04 \\
+Q3 INT3-budget & packed INT & 953 & 0.324 & 3.6 & 3\,536 & 134 & 851 & 36.2 & 1.02 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

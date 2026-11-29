@@ -1,0 +1,36 @@
+{
+ "extreme_scores_fp32": {
+  "score_abs_max": 264.1318054199219,
+  "results": {
+   "dense": {
+    "max_abs_err_vs_fp64": 4.187430203528297e-05,
+    "has_nan": false,
+    "has_inf": false
+   },
+   "tiled": {
+    "max_abs_err_vs_fp64": 4.190410435767067e-05,
+    "has_nan": false,
+    "has_inf": false
+   },
+   "tiled_64": {
+    "max_abs_err_vs_fp64": 4.184449971289528e-05,
+    "has_nan": false,
+    "has_inf": false
+   },
+   "sdpa": {
+    "max_abs_err_vs_fp64": 4.342402279944313e-05,
+    "has_nan": false,
+    "has_inf": false
+   }
+  }
+ },
+ "all_masked_row_dense": {
+  "row5_abs_max": 0.0,
+  "has_nan": false,
+  "grads_finite": true
+ },
+ "all_masked_row_sdpa": {
+  "has_nan": false,
+  "note": "PyTorch SDPA behaviour for a fully masked row (reported, not corrected)"
+ }
+}

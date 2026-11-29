@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{2:4 structured vs.\ unstructured sparsity at 50\%} (same Wanda scores, same eligible-weight sparsity; HellaSwag acc\_norm on the first 512 examples). Quality/representation study only: execution is dense FP16 and no sparse-tensor-core speedup is claimed.}
+\label{tab:t1-structured}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Mask} & \textbf{Wiki PPL} & \textbf{C4 PPL} & \textbf{HS acc\_n (512)} & \textbf{Calib.\ err.} \\
+\midrule
+P1 mag. 50\% & 127.8 & 102.5 & 41.4 & 0.2441 \\
+P2 Wanda 50\% & 25.49 & 21.22 & 54.1 & 0.1576 \\
+P3 OWL-Wanda 50\% & 25.28 & 21.08 & 53.9 & 0.1551 \\
+2:4 Wanda 50\% & 68.03 & 51.44 & 44.5 & 0.2289 \\
+\bottomrule
+\end{tabular}
+\end{table}

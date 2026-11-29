@@ -1,0 +1,10 @@
+\begin{table}[t]\centering\scriptsize
+\begin{tabular}{llllllllllll}
+\toprule
+comparator & comparator\_state\_bytes\_per\_layer & b3\_state\_bytes\_per\_layer & b3\_recurrent\_bytes & b3\_local\_buffer\_bytes & dense\_params & b3\_params & param\_ratio & w\_local & d\_phi & requested\_user\_config\_w32\_dphi24\_bytes & note \\
+\midrule
+linear & 16896 & 16640 & 8448 & 8192 & 462592 & 466768 & 1.009 & 8 & 16 & 45440 & State = fp32 recurrent (S,z) + fp32 local K/V ring buffer. (W\_local=32,d\_phi=24) needs 45,440 B > 16,896 B (linear comparator), hence the preset. \\
+\bottomrule
+\end{tabular}
+\caption{B3 parameter and state-byte verification.}
+\end{table}

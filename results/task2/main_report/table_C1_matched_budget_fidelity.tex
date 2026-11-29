@@ -1,0 +1,15 @@
+\begin{table}[t]\centering\scriptsize
+\begin{tabular}{llllllllllllll}
+\toprule
+policy & acc\_unconditional & acc\_given\_fp16\_correct & n\_cond & diff\_vs\_fp16\_acc & answer\_NLL & post\_prefill\_KL & teacher\_forced\_KL & evidence\_fp16\_retention & FP16\_positions\_mean & packed\_bytes\_mean & pct\_of\_fp16\_bytes & K\_mse & V\_mse \\
+\midrule
+Full FP16 & 1 & 1 & 180 &  & 0.000992 & 0 & 0 & 1 & 0 & 1.125e+08 & 100 &  &  \\
+Sink+Recent (FP16) & 0.3333 & 0.3333 & 180 & -0.667 [-0.733,-0.600] & 1.833 & 2.098 & 1.83 & 0.3333 & 1123 & 3.22e+07 & 28.67 &  &  \\
+Question-Aware (FP16) & 1 & 1 & 180 & +0.000 [+0.000,+0.000] & 0.0008241 & 0.001192 & 0.0002396 & 1 & 1123 & 3.22e+07 & 28.67 &  &  \\
+Token-wise INT4 & 0 & 0 & 180 & -1.000 [-1.000,-1.000] & 4.411 & 5.591 & 4.409 &  & 28.96 & 3.223e+07 & 28.69 & 3.873 & 0.01378 \\
+KIVI-style INT4 (chan-K/tok-V) & 1 & 1 & 180 & +0.000 [+0.000,+0.000] & 0.001643 & 0.002365 & 0.0004743 &  & 28.96 & 3.223e+07 & 28.69 & 0.008094 & 0.01378 \\
+Hybrid FP16+INT2 & 0.9889 & 0.9889 & 180 & -0.011 [-0.028,+0.000] & 0.01125 & 0.01648 & 0.009789 & 0.994 & 562.3 & 3.118e+07 & 27.81 & 0.1772 & 0.3049 \\
+\bottomrule
+\end{tabular}
+\caption{Matched INT4-byte budget, 180 prompts. Diff = paired bootstrap mean difference [95\% CI] (2000 resamples).}
+\end{table}

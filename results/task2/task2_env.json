@@ -1,0 +1,42 @@
+{
+ "python": "3.13.16",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "torch": "2.11.0+cu130",
+ "cuda": "13.0",
+ "cuda_available": true,
+ "reference_seed": 6304,
+ "mqar_seeds": [
+  6304,
+  6305,
+  6306
+ ],
+ "checkpoint": "Qwen/Qwen2.5-1.5B-Instruct",
+ "dtype": "float16",
+ "transformers": "4.57.1",
+ "huggingface_hub": "0.36.2",
+ "cuda_device": "Tesla T4",
+ "cuda_capability": "7.5",
+ "cuda_total_mem_MB": 14911,
+ "data_repo_commit": "6a0a9ec9da7ef3d313ee3036cfec493886723644",
+ "data_file_sha256": {
+  "data/mqar/mqar_test.jsonl.gz": "84925dc5f2b7a7e0b042fc354e5ec34435002b829a90b35813accd005ad4b549",
+  "data/mqar/mqar_development.jsonl.gz": "b960a5c503956afdb77edb43c9c89003ca5cbed07cca3ca65fbc71d50be5d9fd",
+  "data/kv_retrieval/kv_retrieval_cases.jsonl.gz": "6e2c12dae84805ed54666ff647a06e51d9412adde65729635ce07a0caa64fc13"
+ },
+ "mode": "full",
+ "b3_preset": "linear",
+ "wallclock_s_part_A": 391.6277825832367,
+ "wallclock_s_part_B": 4324.0973262786865,
+ "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "tokenizer": "Qwen2TokenizerFast",
+ "tokenizer_vocab_size": 151665,
+ "attention_implementation": "sdpa",
+ "kv_geometry": {
+  "n_layers": 28,
+  "n_kv_heads": 2,
+  "head_dim": 128,
+  "chan": 7168
+ },
+ "sdpa_dispatch_prefill_fp16_d128": "EFFICIENT_ATTENTION",
+ "wallclock_s_part_C": 1627.5301847457886
+}

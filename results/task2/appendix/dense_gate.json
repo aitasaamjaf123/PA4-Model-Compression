@@ -1,0 +1,50 @@
+{
+ "dense_gate": [
+  {
+   "run": "dense_mixed_K4_s6304",
+   "test_mixed_acc": 1.0,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K4_s6305",
+   "test_mixed_acc": 1.0,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K4_s6306",
+   "test_mixed_acc": 1.0,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K8_s6304",
+   "test_mixed_acc": 1.0,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K8_s6305",
+   "test_mixed_acc": 1.0,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K8_s6306",
+   "test_mixed_acc": 1.0,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K16_s6304",
+   "test_mixed_acc": 0.0635986328125,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K16_s6305",
+   "test_mixed_acc": 0.06451416015625,
+   "chance": 0.015625
+  },
+  {
+   "run": "dense_mixed_K16_s6306",
+   "test_mixed_acc": 0.0628662109375,
+   "chance": 0.015625
+  }
+ ],
+ "note": "Interpret other mechanisms only if the dense mixed-regime runs learn (accuracy >> 1/64)."
+}

@@ -1,0 +1,27 @@
+\begin{table}[t]\centering\scriptsize
+\begin{tabular}{llllllllllllllllllllll}
+\toprule
+section & policy & B & L & prefill\_ms & scoring\_ms & compress\_ms & decompress\_ms & question\_suffix\_ms & decode\_total\_ms & packed\_bytes\_precontext & live\_total\_bytes & shared\_decode\_bytes & peak\_alloc\_MB & peak\_delta\_MB\_over\_pre\_policy & pack\_ms & unpack\_ms & fp16\_bytes & fraction\_of\_fp16 & decode\_step\_fp16\_ms & decode\_step\_unpack\_sdpa\_ms & reps \\
+\midrule
+end\_to\_end & Full FP16 &  &  & 3077 & 0 & 1.993 & 0 & 47.28 & 251.9 & 1.125e+08 & 1.136e+08 & 1.109e+06 & 3430 & 338.4 &  &  &  &  &  &  &  \\
+end\_to\_end & Sink+Recent (FP16) &  &  & 3077 & 0 & 4.688 & 0 & 47.06 & 235.2 & 3.22e+07 & 3.331e+07 & 1.11e+06 & 3191 & 95.47 &  &  &  &  &  &  &  \\
+end\_to\_end & Question-Aware (FP16) &  &  & 3077 & 82.9 & 2.35 & 0 & 47.33 & 234.8 & 3.22e+07 & 3.331e+07 & 1.109e+06 & 3191 & 95.47 &  &  &  &  &  &  &  \\
+end\_to\_end & Token-wise INT4 &  &  & 3077 & 0 & 28.61 & 14.78 & 66.64 & 506.4 & 3.223e+07 & 3.269e+07 & 1.252e+06 & 3434 & 338.9 &  &  &  &  &  &  &  \\
+end\_to\_end & KIVI-style INT4 (chan-K/tok-V) &  &  & 3077 & 0 & 29.45 & 15.64 & 67.09 & 252.7 & 3.223e+07 & 3.262e+07 & 1.109e+06 & 3434 & 338.9 &  &  &  &  &  &  &  \\
+end\_to\_end & Hybrid FP16+INT2 &  &  & 3077 & 82.9 & 37.81 & 20.91 & 47.03 & 251.6 & 3.118e+07 & 3.229e+07 & 1.109e+06 & 3434 & 338.9 &  &  &  &  &  &  &  \\
+microbench & tokenwise\_int4 & 1 & 2048 &  &  &  &  &  &  & 1.652e+07 &  &  &  &  & 25.35±0.30 & 15.52±0.64 & 5.872e+07 & 0.2812 & 46.22±0.52 & 63.32±1.09 & 10 \\
+microbench & kivi\_int4 & 1 & 2048 &  &  &  &  &  &  & 1.652e+07 &  &  &  &  & 27.50±1.32 & 15.95±0.65 & 5.872e+07 & 0.2812 & 46.22±0.52 & 63.41±0.71 & 10 \\
+microbench & kivi\_int2 & 1 & 2048 &  &  &  &  &  &  & 9.175e+06 &  &  &  &  & 31.47±0.74 & 21.02±1.22 & 5.872e+07 & 0.1562 & 46.22±0.52 & 66.36±0.64 & 10 \\
+microbench & tokenwise\_int4 & 1 & 4096 &  &  &  &  &  &  & 3.303e+07 &  &  &  &  & 29.03±6.14 & 15.89±0.56 & 1.174e+08 & 0.2812 & 47.58±0.50 & 62.91±0.81 & 10 \\
+microbench & kivi\_int4 & 1 & 4096 &  &  &  &  &  &  & 3.303e+07 &  &  &  &  & 26.75±0.46 & 16.91±0.86 & 1.174e+08 & 0.2812 & 47.58±0.50 & 63.64±0.66 & 10 \\
+microbench & kivi\_int2 & 1 & 4096 &  &  &  &  &  &  & 1.835e+07 &  &  &  &  & 31.91±0.66 & 19.44±0.34 & 1.174e+08 & 0.1562 & 47.58±0.50 & 67.36±0.62 & 10 \\
+microbench & tokenwise\_int4 & 8 & 2048 &  &  &  &  &  &  & 1.321e+08 &  &  &  &  & 70.32±0.20 & 41.41±0.06 & 4.698e+08 & 0.2812 & 111.99±0.56 & 154.50±0.18 & 10 \\
+microbench & kivi\_int4 & 8 & 2048 &  &  &  &  &  &  & 1.321e+08 &  &  &  &  & 72.39±0.16 & 47.78±0.09 & 4.698e+08 & 0.2812 & 111.99±0.56 & 162.32±0.44 & 10 \\
+microbench & kivi\_int2 & 8 & 2048 &  &  &  &  &  &  & 7.34e+07 &  &  &  &  & 72.86±0.23 & 50.33±0.10 & 4.698e+08 & 0.1562 & 111.99±0.56 & 164.13±0.14 & 10 \\
+microbench & tokenwise\_int4 & 8 & 4096 &  &  &  &  &  &  & 2.642e+08 &  &  &  &  & 139.81±0.59 & 83.31±0.01 & 9.395e+08 & 0.2812 & 228.73±0.28 & 317.53±0.67 & 10 \\
+microbench & kivi\_int4 & 8 & 4096 &  &  &  &  &  &  & 2.642e+08 &  &  &  &  & 142.91±0.34 & 96.29±0.02 & 9.395e+08 & 0.2812 & 228.73±0.28 & 330.99±0.52 & 10 \\
+microbench & kivi\_int2 & 8 & 4096 &  &  &  &  &  &  & 1.468e+08 &  &  &  &  & 143.50±0.22 & 100.20±0.09 & 9.395e+08 & 0.1562 & 228.73±0.28 & 335.11±0.76 & 10 \\
+\bottomrule
+\end{tabular}
+\caption{Per-prompt means (end\_to\_end) and packed encode/decode microbenchmarks (microbench). Packed bytes are serialized tensors; peak\_alloc is GPU allocation after dequantisation.}
+\end{table}
