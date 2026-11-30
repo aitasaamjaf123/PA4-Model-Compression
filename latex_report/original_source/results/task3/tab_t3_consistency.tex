@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Bank A vs.\ bank B (120 matched prompts) & $\Delta$ teacher NLL/token (nats) & $\Delta$ teacher entropy (nats) & $\Delta$ length (tokens) \\
+\midrule
+supplied target vs.\ exact-spec. & +0.557 [+0.370, +0.781]$^{*}$ & +0.143 [+0.080, +0.213]$^{*}$ & +7.6 [+0.1, +15.3]$^{*}$ \\
+pure target (ours) vs.\ exact-spec. & +0.121 [+0.042, +0.203]$^{*}$ & +0.056 [+0.004, +0.114]$^{*}$ & +4.6 [-2.0, +11.9] \\
+supplied vs.\ pure target (rep.\ penalty check) & +0.437 [+0.240, +0.662]$^{*}$ & +0.087 [+0.015, +0.160]$^{*}$ & +3.0 [-5.4, +11.3] \\
+\midrule
+original-draft bank vs.\ exact-spec. (contrast) & +1.326 [+1.053, +1.670]$^{*}$ & +0.373 [+0.274, +0.474]$^{*}$ & +21.1 [+12.7, +29.6]$^{*}$ \\
+\bottomrule
+\end{tabular}
+}
+\caption{\textbf{Target-vs-speculative distributional-consistency check.} Paired (per prompt) mean difference A$-$B with 95\% bootstrap CI (2000 resamples); $^{*}$: CI excludes 0. Banks drawn from the same law should give $\approx0$. The supplied target bank differs from our pure-sampling target bank by $+0.44$ nats because Qwen\textquotesingle s default \texttt{generation\_config} (\texttt{repetition\_penalty}=1.1, top-$k$=20, top-$p$=0.8) applies unless overridden; the exact-speculative bank is not separated from the pure target bank in length, but shows a small NLL gap (see text). The original-draft bank (a different law) is clearly separated, so the test has power.}\label{tab:t3-consistency}
+\end{table}

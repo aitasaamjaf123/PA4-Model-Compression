@@ -1,6 +1,6 @@
-\begin{table}[!t]
+\begin{table}[H]
 \centering
-\caption{\textbf{Task~1 quality and storage of all compression conditions} (\texttt{Qwen2.5-1.5B}, zero-shot; $N{=}50{,}000$ scored tokens per perplexity suite). Size: stored MiB under the sparse-16 format (P*, 2:4) or packed format incl.\ scales/zero-points (Q*); FP16 is dense. $\Delta$ = paired change from FP16 (PPL: absolute; HellaSwag: acc\_norm in pp on the common subset). Conditions with $n{=}512$ use the diagnostic subset; FP16 on those 512 examples has acc\_norm 58.4\%. All results are dense FP16 execution of zero-masked / fake-quantized weights.}
+\caption{\textbf{Quality and packed storage of all Task 1 conditions.} Each PPL suite scores 50,000 tokens; HS = HellaSwag (acc\_norm changes in pp on common IDs). FP16 acc\_norm on the 512-ID subset is 58.4\%. Sizes include metadata; execution is dense FP16.}
 \label{tab:t1-main}
 \scriptsize
 \setlength{\tabcolsep}{3pt}

@@ -1,0 +1,3 @@
+variant,n_prompts,draft_ms_per_pass,isolated_step_ms,tokens_per_s,acc_per_examined,merge_max_abs_logit_diff,merge_max_abs_prob_diff,merge_within_tol,merge_atol,merge_rtol,merge_strict_lt_atol
+merged,24,32.71281589088928,34.598243601067225,19.068641529608353,0.8640661938534279,0.21875,0.010871529579162598,False,0.01,0.01,False
+unmerged,24,47.203507718956395,47.989338099068846,14.055372653859656,0.8552941176470589,0.21875,0.010871529579162598,False,0.01,0.01,False

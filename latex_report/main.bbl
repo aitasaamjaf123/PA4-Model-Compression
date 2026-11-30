@@ -1,8 +1,100 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Arora et~al.(2024)]{arora2024zoology}
+Simran Arora et~al.
+\newblock {Zoology: Measuring and Improving Recall in Efficient Language
+  Models}, 2024.
+
+\bibitem[Beltagy et~al.(2020)Beltagy, Peters, and Cohan]{beltagy2020longformer}
+Iz~Beltagy, Matthew~E. Peters, and Arman Cohan.
+\newblock {Longformer: The Long-Document Transformer}, 2020.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
+  Plappert, Tworek, Hilton, Nakano, et~al.]{cobbe2021gsm8k}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
+  Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano,
+  et~al.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem[Dao et~al.(2022)]{dao2022flash}
+Tri Dao et~al.
+\newblock {FlashAttention: Fast and Memory-Efficient Exact Attention with
+  IO-Awareness}, 2022.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2022.
+
+\bibitem[Katharopoulos et~al.(2020)]{katharopoulos2020linear}
+Angelos Katharopoulos et~al.
+\newblock {Transformers are RNNs: Fast Autoregressive Transformers with Linear
+  Attention}, 2020.
+
+\bibitem[Leviathan et~al.(2023)Leviathan, Kalman, and
+  Matias]{leviathan2023spec}
+Yaniv Leviathan, Matan Kalman, and Yossi Matias.
+\newblock {Fast Inference from Transformers via Speculative Decoding}, 2023.
+
+\bibitem[Li et~al.(2024)]{li2024snapkv}
+Yuhong Li et~al.
+\newblock {SnapKV: LLM Knows What You Are Looking for Before Generation}, 2024.
+
+\bibitem[Lin et~al.(2024)]{lin2024awq}
+Ji~Lin et~al.
+\newblock {AWQ: Activation-aware Weight Quantization for On-Device LLM
+  Compression and Acceleration}, 2024.
+
+\bibitem[Liu et~al.(2024)]{liu2024kivi}
+Zirui Liu et~al.
+\newblock {KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache},
+  2024.
+
+\bibitem[Merity et~al.(2017)Merity, Xiong, Bradbury, and
+  Socher]{merity2017wiki}
+Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
+\newblock {Pointer Sentinel Mixture Models}, 2017.
+
+\bibitem[{Qwen Team} et~al.(2024){Qwen Team}, Yang, Yang, Zhang, Hui, Zheng,
+  Yu, et~al.]{qwen2025qwen25}
+{Qwen Team}, An~Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
+  Yu, et~al.
+\newblock Qwen2.5 technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem[Raffel et~al.(2020)]{raffel2020c4}
+Colin Raffel et~al.
+\newblock {Exploring the Limits of Transfer Learning with a Unified
+  Text-to-Text Transformer}, 2020.
+
+\bibitem[Sun et~al.(2024)Sun, Liu, Bair, and Kolter]{sun2024wanda}
+Mingjie Sun, Zhuang Liu, Anna Bair, and J.~Zico Kolter.
+\newblock {A Simple and Effective Pruning Approach for Large Language Models},
+  2024.
+
+\bibitem[Yin et~al.(2024)]{yin2024owl}
+Lu~Yin et~al.
+\newblock {Outlier Weighed Layerwise Sparsity (OWL)}, 2024.
+
+\bibitem[Zellers et~al.(2019)Zellers, Holtzman, Bisk, Farhadi, and
+  Choi]{zellers2019hellaswag}
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi.
+\newblock {HellaSwag}: Can a machine really finish your sentence?
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, 2019.
+
+\bibitem[Zhou et~al.(2024)]{zhou2024distill}
+Yongchao Zhou et~al.
+\newblock {DistillSpec: Improving Speculative Decoding via Knowledge
+  Distillation}, 2024.
 
 \end{thebibliography}

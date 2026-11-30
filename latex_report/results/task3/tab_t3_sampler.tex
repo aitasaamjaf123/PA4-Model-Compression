@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+Check & Sampler / model & $\gamma$ & Trials & $\chi^2$ (dof) / error & $p$ / error & $\max|\hat p-p|$ & Outcome \\
+\midrule
+Markov joint, len 3 & Exact (residual) & 2 & 100k & 15.1 (26) & 0.955 & 0.0010 & not rejected \checkmark \\
+Markov joint, len 3 & Control: residual$\to p$ & 2 & 100k & 14343.4 (26) & $<10^{-300}$ & 0.0689 & rejected \checkmark \\
+Markov joint, len 3 & Exact (residual) & 3 & 100k & 29.9 (26) & 0.271 & 0.0020 & not rejected \checkmark \\
+Markov joint, len 3 & Control: residual$\to p$ & 3 & 100k & 14394.0 (26) & $<10^{-300}$ & 0.0702 & rejected \checkmark \\
+\midrule
+Markov + EOS truncation & Exact (residual) & 3 & 20k & 13.5 (14) & 0.484 & -- & not rejected \checkmark \\
+\midrule
+Split-prefill vs.\ full forward & Target 1.5B, KV crop/advance & -- & -- & max$|\Delta$logit$|$ 0.062 & max$|\Delta p|$ 0.0023 & -- & within tol.\ (0.25) \checkmark \\
+Split-prefill vs.\ full forward & Draft 0.5B, KV crop/advance & -- & -- & max$|\Delta$logit$|$ 0.174 & max$|\Delta p|$ 0.0103 & -- & within tol.\ (0.25) \checkmark \\
+\midrule
+Edge cases (20 $(\gamma,m)$ configs) & real models & 1,2,4,7 & -- & 18 zero-acc.\ rounds & 24 full+bonus & -- & all asserts \checkmark \\
+Self-speculation (draft$=$target) & real model & 4 & -- & acceptance 1.000 & -- & -- & $>0.9$ \checkmark \\
+\bottomrule
+\end{tabular}
+}
+\caption{\textbf{Sampler validation.} Pearson $\chi^2$ on the full 27-sequence joint distribution of a 3-symbol Markov toy (min.\ expected count 375 $\ge10$; fixed seeds). The exact sampler is not rejected at $p<0.01$; the control that replaces the positive residual by $p$ is rejected. $\max|\hat p-p|$: largest deviation of an empirical joint-sequence probability. Real-model rows: FP16 logits differ by a few ulp (strict $10^{-2}$ not met; gate uses atol $0.25$, rtol $0.01$; a cache/position bug would give $O(1)$ errors).}\label{tab:t3-sampler}
+\end{table}

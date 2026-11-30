@@ -1,6 +1,6 @@
-\begin{table}[!t]
+\begin{table}[H]
 \centering
-\caption{\textbf{Theoretical vs.\ measured resource use} (Tesla T4, batch 1, 5 timed repetitions after 2 warm-ups, CUDA-synchronized). Size = stored bytes under the sparse-16 (mask bit + FP16 nonzeros) or packed (incl.\ metadata) model, ratio relative to dense FP16 (2{,}944\,MiB; tied embedding counted once). Compress = compression time (P3 includes its tuning grid; Q2/Q3 include AWQ scale search, the first Q2 run also the equivalence check). Peak = peak allocated GPU memory over prefill/decode; prefill 512/2{,}048 tokens; decode = 64-token greedy decode. All conditions run as dense FP16 (no sparse/low-bit kernels), so latency and memory are unchanged. Selection/calibration effort: calibration activation capture 15.2\,s; Wanda score statistics 5.4\,s; P3 tuning (12 dev-set grid points, dev-set perplexity evaluations) 185\,s / 182\,s (50\% / 75\%); Q3 sensitivity table 23.2\,s and greedy allocation 0.33\,s / 0.23\,s (INT4 / INT3).}
+\caption{\textbf{Resource use (Tesla T4).} 5 synchronized timings after 2 warm-ups; prefill 512/2,048 tokens, decode 64 tokens. Packed sizes include metadata, execution is dense FP16. Activation capture 15.2 s, Wanda statistics 5.4 s; P3 tuning 185/182 s, Q3 probes 23.2 s and allocation 0.33/0.23 s.}
 \label{tab:t1-resources}
 \scriptsize
 \setlength{\tabcolsep}{3pt}

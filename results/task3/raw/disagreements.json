@@ -1,0 +1,554 @@
+[
+  {
+    "prompt_id": "SHORT-familiar-0025",
+    "domain": "familiar",
+    "position": 44,
+    "prefix_tail": "The number of crates purchased is already given as an integer, which is 4039. Therefore, no changes need to be made in this case.\n\nNumber of crates purchased: **4039**",
+    "tv_off": 0.5622335076332092,
+    "tv_on": 0.12035530805587769,
+    "top3_teacher": [
+      [
+        "<|im_end|>",
+        0.9373
+      ],
+      [
+        ".",
+        0.0572
+      ],
+      [
+        " crates",
+        0.0031
+      ]
+    ],
+    "top3_original": [
+      [
+        "<|im_end|>",
+        0.5771
+      ],
+      [
+        ".",
+        0.35
+      ],
+      [
+        " crates",
+        0.0474
+      ]
+    ],
+    "top3_off_6304": [
+      [
+        ".",
+        0.4822
+      ],
+      [
+        "<|im_end|>",
+        0.3755
+      ],
+      [
+        " crates",
+        0.1051
+      ]
+    ],
+    "top3_off_6305": [
+      [
+        ".",
+        0.5301
+      ],
+      [
+        "<|im_end|>",
+        0.3587
+      ],
+      [
+        " crates",
+        0.0746
+      ]
+    ],
+    "top3_on_6304": [
+      [
+        "<|im_end|>",
+        0.8175
+      ],
+      [
+        ".",
+        0.1293
+      ],
+      [
+        " crates",
+        0.0351
+      ]
+    ],
+    "top3_on_6305": [
+      [
+        "<|im_end|>",
+        0.5739
+      ],
+      [
+        ".",
+        0.3481
+      ],
+      [
+        " crates",
+        0.0406
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0020",
+    "domain": "shifted",
+    "position": 48,
+    "prefix_tail": "The entry country code is DE. This represents \"German\" as an abbreviation for Deutsches Reich (Dynasty of the German Empire in Germany). Therefore, using only the initial letters provided:\n\n1. Country Code: **DE**",
+    "tv_off": 0.931338906288147,
+    "tv_on": 0.5084330439567566,
+    "top3_teacher": [
+      [
+        "<|im_end|>",
+        0.9415
+      ],
+      [
+        " (",
+        0.028
+      ],
+      [
+        "  \n",
+        0.0092
+      ]
+    ],
+    "top3_original": [
+      [
+        "<|im_end|>",
+        0.4362
+      ],
+      [
+        "  \n",
+        0.3616
+      ],
+      [
+        " (",
+        0.1052
+      ]
+    ],
+    "top3_off_6304": [
+      [
+        "  \n",
+        0.4589
+      ],
+      [
+        " (",
+        0.363
+      ],
+      [
+        " \n",
+        0.0677
+      ]
+    ],
+    "top3_off_6305": [
+      [
+        "  \n",
+        0.4534
+      ],
+      [
+        " (",
+        0.3643
+      ],
+      [
+        " \n",
+        0.0794
+      ]
+    ],
+    "top3_on_6304": [
+      [
+        "<|im_end|>",
+        0.4405
+      ],
+      [
+        " (",
+        0.225
+      ],
+      [
+        "  \n",
+        0.218
+      ]
+    ],
+    "top3_on_6305": [
+      [
+        " (",
+        0.3536
+      ],
+      [
+        "  \n",
+        0.2797
+      ],
+      [
+        "<|im_end|>",
+        0.1683
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-familiar-0004",
+    "domain": "familiar",
+    "position": 61,
+    "prefix_tail": "The invoice states that you purchased \"3761\" crates of items. If we're asked to provide the integer number of crates, it is already given as 3761.\n\nFor clarity:\n- Purchased = 3761 crates\n\nThis represents clearly stated quantity in the",
+    "tv_off": 0.37467387318611145,
+    "tv_on": 0.7023693323135376,
+    "top3_teacher": [
+      [
+        " invoice",
+        0.8021
+      ],
+      [
+        " context",
+        0.0452
+      ],
+      [
+        " given",
+        0.0254
+      ]
+    ],
+    "top3_original": [
+      [
+        " invoice",
+        0.7317
+      ],
+      [
+        " context",
+        0.0564
+      ],
+      [
+        " transaction",
+        0.0461
+      ]
+    ],
+    "top3_off_6304": [
+      [
+        " invoice",
+        0.4598
+      ],
+      [
+        " context",
+        0.3015
+      ],
+      [
+        " given",
+        0.0549
+      ]
+    ],
+    "top3_off_6305": [
+      [
+        " invoice",
+        0.5022
+      ],
+      [
+        " context",
+        0.2605
+      ],
+      [
+        " given",
+        0.0546
+      ]
+    ],
+    "top3_on_6304": [
+      [
+        " context",
+        0.5866
+      ],
+      [
+        " invoice",
+        0.1372
+      ],
+      [
+        " given",
+        0.0563
+      ]
+    ],
+    "top3_on_6305": [
+      [
+        " invoice",
+        0.3656
+      ],
+      [
+        " context",
+        0.2984
+      ],
+      [
+        " given",
+        0.0535
+      ]
+    ]
+  },
+  {
+    "prompt_id": "SHORT-shifted-0026",
+    "domain": "shifted",
+    "position": 57,
+    "prefix_tail": "To extract the two-letter country code from the given entry, we can use a simple string manipulation method or programming technique depending on how you want to approach it programmatically.\n\nHere\u2019s an example using Python:\n\n```python\ncountry_code = \"FR\"\nflag_format = \"%b %",
+    "tv_off": 0.4444829225540161,
+    "tv_on": 0.7473068833351135,
+    "top3_teacher": [
+      [
+        "d",
+        0.9859
+      ],
+      [
+        "Y",
+        0.0064
+      ],
+      [
+        "e",
+        0.0045
+      ]
+    ],
+    "top3_original": [
+      [
+        "Y",
+        0.7165
+      ],
+      [
+        "d",
+        0.2021
+      ],
+      [
+        "y",
+        0.0597
+      ]
+    ],
+    "top3_off_6304": [
+      [
+        "d",
+        0.5422
+      ],
+      [
+        "Y",
+        0.3727
+      ],
+      [
+        "y",
+        0.0481
+      ]
+    ],
+    "top3_off_6305": [
+      [
+        "Y",
+        0.5498
+      ],
+      [
+        "d",
+        0.3605
+      ],
+      [
+        "y",
+        0.0589
+      ]
+    ],
+    "top3_on_6304": [
+      [
+        "Y",
+        0.6521
+      ],
+      [
+        "d",
+        0.2399
+      ],
+      [
+        "y",
+        0.0779
+      ]
+    ],
+    "top3_on_6305": [
+      [
+        "Y",
+        0.5753
+      ],
+      [
+        "d",
+        0.2985
+      ],
+      [
+        "y",
+        0.0803
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0020",
+    "domain": "math",
+    "position": 126,
+    "prefix_tail": " of the year.\n5. Determine the final number of pencils left.\n\nLet's start with step 1:\nThe initial number of pencils is \\(30 \\text{ students} \\times 10 \\text{ pencils/student} = 300 \\text{ pencils}\\).\n\nNext,",
+    "tv_off": 0.6607438325881958,
+    "tv_on": 0.3864656388759613,
+    "top3_teacher": [
+      [
+        " step",
+        0.4112
+      ],
+      [
+        " for",
+        0.3517
+      ],
+      [
+        " in",
+        0.1768
+      ]
+    ],
+    "top3_original": [
+      [
+        " we",
+        0.4325
+      ],
+      [
+        " step",
+        0.2209
+      ],
+      [
+        " for",
+        0.1889
+      ]
+    ],
+    "top3_off_6304": [
+      [
+        " we",
+        0.5283
+      ],
+      [
+        " step",
+        0.1357
+      ],
+      [
+        " for",
+        0.0947
+      ]
+    ],
+    "top3_off_6305": [
+      [
+        " we",
+        0.5171
+      ],
+      [
+        " after",
+        0.1553
+      ],
+      [
+        " step",
+        0.1307
+      ]
+    ],
+    "top3_on_6304": [
+      [
+        " we",
+        0.3306
+      ],
+      [
+        " step",
+        0.2964
+      ],
+      [
+        " for",
+        0.2168
+      ]
+    ],
+    "top3_on_6305": [
+      [
+        " we",
+        0.482
+      ],
+      [
+        " step",
+        0.2106
+      ],
+      [
+        " for",
+        0.1403
+      ]
+    ]
+  },
+  {
+    "prompt_id": "GSM8K-0035",
+    "domain": "math",
+    "position": 54,
+    "prefix_tail": "To determine John's monthly profit from renting out his car, we need to calculate both his total earnings and his total expenses, then find the difference between them.\n\nStep 1: Calculate John's total hourly income earned.\n- Number of days rented per month = ",
+    "tv_off": 0.1787329912185669,
+    "tv_on": 0.437457799911499,
+    "top3_teacher": [
+      [
+        "1",
+        0.9572
+      ],
+      [
+        "3",
+        0.0395
+      ],
+      [
+        "2",
+        0.0015
+      ]
+    ],
+    "top3_original": [
+      [
+        "1",
+        0.6182
+      ],
+      [
+        "3",
+        0.3749
+      ],
+      [
+        "2",
+        0.0044
+      ]
+    ],
+    "top3_off_6304": [
+      [
+        "1",
+        0.7725
+      ],
+      [
+        "3",
+        0.2179
+      ],
+      [
+        "2",
+        0.0059
+      ]
+    ],
+    "top3_off_6305": [
+      [
+        "1",
+        0.6642
+      ],
+      [
+        "3",
+        0.3237
+      ],
+      [
+        "2",
+        0.008
+      ]
+    ],
+    "top3_on_6304": [
+      [
+        "1",
+        0.5193
+      ],
+      [
+        "3",
+        0.4511
+      ],
+      [
+        "2",
+        0.0205
+      ]
+    ],
+    "top3_on_6305": [
+      [
+        "1",
+        0.5211
+      ],
+      [
+        "3",
+        0.4527
+      ],
+      [
+        "2",
+        0.0168
+      ]
+    ]
+  }
+]

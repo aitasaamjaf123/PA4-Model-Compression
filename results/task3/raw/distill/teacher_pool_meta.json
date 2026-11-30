@@ -1,0 +1,13 @@
+{
+  "teacher_generation_s": 1610.3295895540023,
+  "n_math": 166,
+  "n_short": 648,
+  "tokens_math": 30025,
+  "tokens_short": 10005,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "caps": {
+    "math": 192,
+    "short": 32
+  }
+}

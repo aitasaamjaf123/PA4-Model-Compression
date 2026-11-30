@@ -1,0 +1,34 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{Does the calibration/development criterion carry over?} Left: P3 hyper-parameters were chosen on development NLL only (32 C4-train sequences); NLL on the two held-out suites and mean calibration layer-output error are shown for P2 (uniform) and P3. Right: Spearman rank correlation between mean calibration layer-output error and held-out metric across all non-baseline conditions (17 for ``all'', 9/8 for the pruning/quantization subsets; negative HellaSwag correlation = lower error, higher accuracy).}
+\label{tab:t1-transfer}
+\scriptsize
+\begin{minipage}[c]{0.55\linewidth}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Sp.} & \textbf{Method} & \textbf{Dev} & \textbf{Wiki} & \textbf{C4} & \textbf{Calib.} \\
+ & & \textbf{NLL} & \textbf{NLL} & \textbf{NLL} & \textbf{err.} \\
+\midrule
+50\% & P2 Wanda & 2.837 & 3.238 & 3.055 & 0.1576 \\
+50\% & P3 OWL-Wanda & 2.829 & 3.230 & 3.048 & 0.1551 \\
+75\% & P2 Wanda & 10.305 & 11.065 & 10.855 & 0.3250 \\
+75\% & P3 OWL-Wanda & 8.478 & 10.150 & 9.197 & 0.3092 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.43\linewidth}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Held-out} & \textbf{All} & \textbf{Prune} & \textbf{Quant} \\
+\midrule
+WikiText-2 PPL & +0.98 & +1.00 & +0.93 \\
+C4-val PPL & +0.98 & +1.00 & +0.95 \\
+HellaSwag acc\_n (512) & $-$0.95 & $-$0.97 & $-$0.93 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}

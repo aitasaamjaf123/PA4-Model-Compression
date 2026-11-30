@@ -1,0 +1,220 @@
+\documentclass{article}
+
+% \usepackage{neurips_2026}              % submission (anonymous)
+% \usepackage[preprint]{neurips_2026}    % preprint
+\usepackage[final]{neurips_2026}         % camera-ready / final
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{placeins}
+\usepackage{adjustbox}
+\usepackage{amssymb}
+
+% Tight, NeurIPS-compliant float spacing
+\captionsetup{font=footnotesize, skip=3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% Relax LaTeX float ratios so single-column pages mix text and tables cleanly
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{6}
+
+\makeatletter
+\def\@trackname{}
+\makeatother
+
+\title{Model Compression, Efficient Attention, and Speculative Decoding in Large Language Models}
+
+\author{
+    Muhammad Aitasaam Rana \\
+    Roll Number: 28100374 \\
+    \texttt{28100374@lums.edu.pk} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% [WRITE YOUR ABSTRACT HERE — summarize Tasks 1-3 concisely, then keep the GitHub link at the very end]
+Code and machine-readable results for all experiments are available at:
+\url{https://github.com/aitasaamjaf123/PA4-Model-Compression}.
+\end{abstract}
+
+\section{Introduction}
+% [WRITE YOUR INTRODUCTION HERE — brief motivation for post-training LLM efficiency across weights, context memory, and decoding]
+
+\section{Experimental Setup and Methods}
+% [WRITE YOUR SETUP/METHODS HERE — shared conventions (seed 6304, hardware, checkpoints, datasets) + brief design summaries for P3 (OWL-Wanda), Q3 (sensitivity-guided mixed precision), and B3 (controlled MQAR intervention)]
+
+\paragraph{Task 1: Pruning and Resource Protocol.}
+We evaluate all conditions from independent copies of the base \texttt{Qwen/Qwen2.5-1.5B} FP16 checkpoint across the $28 \times 7 = 196$ eligible attention/MLP projections (\texttt{q/k/v/o/gate/up/down\_proj}), keeping embeddings (counted once as tied), norms, biases, and \texttt{lm\_head} uncompressed. Alongside WikiText-2 and C4 validation perplexity ($N=50{,}000$ scored tokens, 512-token nonoverlapping windows), HellaSwag accuracy ($2{,}000$ IDs for baseline, 50\% pruning, and INT3/INT4; $512$-ID subset otherwise), and calibration relative Frobenius output error, we record dense-FP16 execution latency (5 warmed-up, synchronized runs for 512/2{,}048 prefill and 64-token decode), peak GPU memory, effective nonzeros, nominal bits, and theoretical packed storage (1-bit mask plus 16 bits per nonzero for sparse formats; group-packed integers plus FP16 scales/zero-points for quantized formats). For uniform magnitude (P1) and activation-aware Wanda (P2) pruning, we zero weights row-wise at $s \in \{0.25, 0.50, 0.75\}$. For nonuniform pruning (P3, $s \in \{0.50, 0.75\}$), we use OWL outlier density ($D_\ell$) as the sensitivity measure with inverse linear mapping and exact budget rescaling over individual linear projections rather than full blocks; Table~\ref{tab:t1-rq1} and Figure~\ref{fig:t1-maps} justify this per-projection granularity, as \texttt{down\_proj} exhibits extreme activation outliers ($\text{max/mean}=109$), \texttt{up\_proj} shows strong negative weight-activation correlation ($-0.66$), and late \texttt{v\_proj} layers show elevated outlier sensitivity and thus receive lower sparsity.\FloatBarrier
+\section{Results and Analysis}
+
+% =====================================================================================================
+% TASK 1: MODEL COMPRESSION
+% =====================================================================================================
+\subsection{Task 1: Model Compression (Pruning and Quantization)}
+\label{sec:task1}
+
+\paragraph{Weight Magnitude, Input Activation, and Component Impact.}
+Both magnitude (P1) and activation-aware (P2) pruning perform similarly at 25\% sparsity, whereas at 50\% and 75\% sparsity, normalized HellaSwag accuracy and perplexity degrade substantially less in P2 than in P1 (Table~\ref{tab:t1-main}), despite the two methods having minimal mask overlap (Table~\ref{tab:t1-rq1_app}). This occurs because of the negative correlation between weights and activations, causing magnitude-only pruning to zero out small weights paired with large input activations ($X_{:,j}$) that produce large output contributions. Finally, evaluating Wanda under a 2:4 structured constraint degrades performance compared to unstructured Wanda at the same sparsity (Table~\ref{tab:t1-main}, Table~\ref{tab:t1-structured_app}), because contiguous blocks of four weights are not guaranteed to contain two significant and two insignificant weights.
+\paragraph{Component Sensitivity and Resource Allocation.}
+As shown in the sensitivity heatmaps (Fig.~\ref{fig:t1-maps}), the OWL outlier ratio is highest in late \texttt{v\_proj} layers, making them the most fragile projections for pruning, whereas 2-bit $\log_{10}$ calibration MSE is highest in early \texttt{gate\_proj} and \texttt{up\_proj} layers, making them the most fragile under low-bit quantization. Accordingly, our allocation rules protect these sensitive projections with lower sparsity or higher bit-widths. However, because these probes are measured on isolated projections, they ignore cross-layer error aggregation when all layers are compressed simultaneously.
+\paragraph{Uniform vs.\ Layer-Dependent Allocations and Metric Divergence.}
+P3 and P2 are evaluated under matched zero-weight budgets (50\% and 75\%), and Q3 and Q2 are compared at identical total packed file sizes, ensuring that any quality difference stems purely from how the budget is distributed across layers. In the paired comparisons (Table~\ref{tab:t1-paired}), P3 improves perplexity relative to P2 under extreme pruning (75\%), whereas mixed-precision AWQ (Q3) performs worse than uniform AWQ (Q2) under both INT4 and INT3 budgets. This happens because layer bit-widths are selected using isolated single-layer MSE probes, ignoring how multiple quantized layers interact to produce compounded cross-layer errors. Furthermore, under moderate compression, perplexity degrades noticeably while HellaSwag accuracy remains stable (Table~\ref{tab:t1-main}, Table~\ref{tab:t1-qualitative}): perplexity evaluates exact next-token probabilities across the vocabulary—so mispredicting individual tokens increases error even when the overall response remains coherent—whereas HellaSwag is a multiple-choice task where accuracy holds as long as the model still ranks the correct option highest.
+\paragraph{Calibration Cost, Representation Overhead, and Practical Savings.}
+Representation metadata (scales, zero-points, and 1-bit sparse masks) alongside uncompressed parameters keep actual stored model sizes higher than naive pruning or bit-width ratios suggest (Table~\ref{tab:t1-resources}). Moreover, as seen across the peak memory and prefill/decode latency columns in Table~\ref{tab:t1-resources}, runtime and GPU memory remain nearly constant across all configurations because the Tesla T4 executes dense FP16 operations rather than computing directly on compressed matrices; achieving real execution speedups and memory reductions requires specialized low-bit or sparse kernels.
+% [WRITE PARAGRAPH 1 HERE: Discuss P1 vs P2 vs 2:4 pruning and Q1 vs Q2 quantization in Table~\ref{tab:t1-main} (RQ1 & RQ3)]
+\input{results/task1/tab_t1_main.tex}
+
+% [WRITE PARAGRAPH 2 HERE: Discuss P3 (OWL-Wanda) and Q3 (mixed precision) matched-budget comparisons and bootstrap CIs in Table~\ref{tab:t1-paired} and Fig.~\ref{fig:t1-maps} (RQ2 & RQ3)]
+\input{results/task1/tab_t1_paired.tex}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task1/fig_t1_maps.pdf}
+\caption{\textbf{Sensitivity probes and final allocations over layers (x) and projection types (y).} Top (P3): outlier ratio $D$ (share of Wanda scores above $M\times$ the projection mean), and the resulting per-projection sparsity at the 50\% and 75\% global targets (every unit within $[0.10,0.85]$; total zeroed eligible weights equal to P1/P2). Bottom (Q3): $\log_{10}$ calibration output error of each AWQ-quantized projection at 2~bit, and the bit maps under the Q2-INT4 and Q2-INT3 packed-byte budgets.}
+\label{fig:t1-maps}
+\end{figure}
+
+% [WRITE PARAGRAPH 3 HERE: Discuss calibration output error vs. held-out quality and dev-set selection transfer in Fig.~\ref{fig:t1-calib} and Table~\ref{tab:t1-transfer}]
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task1/fig_t1_calib_vs_heldout.pdf}
+\caption{\textbf{Calibration layer-output error vs.\ held-out quality} for all 17 compressed conditions (circles: pruning, squares: quantization). Rank correlations are in Table~\ref{tab:t1-transfer}.}
+\label{fig:t1-calib}
+\end{figure}
+
+\input{results/task1/tab_t1_transfer.tex}
+
+% [WRITE PARAGRAPH 4 HERE: Discuss theoretical packed/sparse storage vs. dense FP16 latency/memory and calibration costs in Table~\ref{tab:t1-resources}, plus qualitative cases in Table~\ref{tab:t1-qualitative} (RQ4)]
+\input{results/task1/tab_t1_resources.tex}
+
+\input{results/task1/tab_t1_qualitative.tex}
+
+\FloatBarrier
+% =====================================================================================================
+% TASK 2: EFFICIENT ATTENTION AND CONTEXT MEMORY
+% =====================================================================================================
+\subsection{Task 2: Efficient Attention and Context Memory}
+\label{sec:task2}
+\paragraph{Exact Attention Fidelity, Backward Cost, and Memory Scaling.}
+From Table~6(a), dense attention, tiled attention, and SDPA agree closely when it comes to forward outputs and backward gradients. In na\"ive dense attention, we see quadratic memory growth, and it runs out of memory in FP32 at $L = 8192$ (Fig.~3, Table~6). Python online tiling prevented the forward memory overhead, but without kernel fusion it comes with heavy loop latency, and PyTorch still has to save every intermediate tensor during autograd backward passes (Fig.~3). In the case of built-in SDPA—which ran on a Tesla T4, a relatively older GPU—it uses fused tiling with lower latency across both passes (Fig.~3, Table~6).
+
+\paragraph{Architectural Mechanisms and Associative Recall Limits.}
+When trying to memorize 4 or 8 pairs, the dense model gets 100\% correct results irrespective of whether the question is near or far, whereas the sliding-window ($W=64$) model gets 100\% answers correct only when the answer is nearby and fails completely when the answer is 128 or more tokens away, because two layers cannot cover distances beyond 126 tokens (Fig.~4, Fig.~5, Table~7). Dilated attention, on the other hand, lets the model see far back, while linear attention saturates at partial accuracy across both near and far distances (Fig.~5, Table~7). At $K = 16$, every model shows an accuracy near $1/16$ (close to random guessing), because our model simply does not have the capacity to learn 16 pairs at once within the training budget (Fig.~4, Table~7). Even though sliding-window and dilated attention should take less time on paper, implementing them in Python is actually slower because they do not use specialized kernels (Table~7).
+
+\paragraph{Matched-Budget KV Compression, Grouping Layouts, and Diagnostic Metrics.}
+At a matched cache budget, \texttt{Sink+Recent} gets 33.3\% accuracy because it only gets the question right when the secret code happens to be at the end of the document (Table~8, Fig.~6, Fig.~7). By contrast, question-aware eviction, KIVI-style INT4, and the hybrid FP16+INT2 all get near-perfect retrieval accuracy because they do not rely on the code being present in a specific section (Table~8). Na\"ive token-wise INT4 collapses completely because channel-wise key outliers inflate key reconstruction error, whereas KIVI-style INT4 flips the grouping direction for keys, eliminating distortion and restoring full accuracy (Table~8, Table~9). Reference-answer NLL, post-prefill KL divergence, and gold-evidence retention show that the hybrid policy drops 2 questions out of 180 specifically when it only kept part of the secret code's tokens (such as 89\% in Table~9) in 16-bit and converted the rest to 2-bit (Table~8, Table~9).
+
+\paragraph{Systems Overhead vs.\ Nominal Compression Ratios.}
+Even though every compressed policy reduces the cache to roughly one-third of the baseline, none of the techniques reduce peak GPU memory during inference, because before the model can decide which tokens to throw away or quantize, it has to read all 2,048 or 4,096 tokens in full 16-bit, and PyTorch's SDPA cannot read 4-bit or 2-bit numbers directly (Table~10). Furthermore, question-aware importance scoring and group bit quantization/dequantization add extra clock time (Table~10). Shrinking bytes on paper only makes generation faster if we have a specialized kernel that computes attention directly on the 4-bit and 2-bit numbers without converting them to FP16 first.
+% [WRITE TASK 2 PROSE HERE (Parts A, B, and C)]
+\input{task2_report/task2_main.tex}
+
+\FloatBarrier
+% =====================================================================================================
+% TASK 3: POLICY DISTILLATION AND SPECULATIVE DECODING
+% =====================================================================================================
+\subsection{Task 3: Policy Distillation and Speculative Decoding}
+\label{sec:task3}
+
+% [WRITE TASK 3 PARAGRAPH 1: exact sampler validation + cache gates (Table~\ref{tab:t3-sampler})]            % MOVABLE
+\input{results/task3/tab_t3_sampler.tex}
+\paragraph{Training Prefix Distributions and Exact Speculative Consistency.}
+Both off-policy and on-policy distillation improve alignment with the teacher (lower KL and TV) relative to the original 0.5B draft across all shared test banks—for example, on the target bank, $1-\text{TV}$ rises from $0.857$ to $0.866$, and on the original-draft bank from $0.831$ to $0.842$ (Table~\ref{tab:t3-alignment}). On-policy distillation achieves slightly lower forward KL on student rollouts, whereas off-policy distillation maintains marginally lower reverse KL and higher $1-\text{TV}$ across banks (Table~\ref{tab:t3-alignment}). Additionally, our exact speculative sampler produces responses of almost the same length as our pure-sampling target and shows only a tiny NLL gap relative to the large NLL difference from the original draft (Table~\ref{tab:t3-consistency}).
+\paragraph{Workload Domain, Response Position, and Template Transfer.}
+Mathematics has the steadiest and highest acceptance as well as the best throughput ratio across positions, whereas extraction goes up and down depending on position (Fig.~\ref{fig:t3-align}, Table~\ref{tab:t3-tasksys}). The very first words in extraction are easy to guess because the answer starts with a predictable label or template. Training improvements on familiar templates increase early-position alignment and empirical acceptance over the original 0.5B draft, but these improvements fail to transfer to held-out templates, dropping back to the untrained draft and showing that the student mostly memorized specific phrasing rather than learning general extraction rules (Fig.~\ref{fig:t3-align}, Table~\ref{tab:t3-tasksys}). Upon inspecting Table~\ref{tab:t3-qualitative}, we can see that the 1.5B teacher knows when a sentence is done and predicts \texttt{<EOS>}, whereas the student continues to ramble.
+\paragraph{Alignment Metrics vs.\ Empirical Acceptance and the Speedup Gap.}
+Expected one-token acceptance ($1-\text{TV}$) on the shared prefix banks closely predicts the accepted-per-examined rate ($\hat{\alpha}$) during live generation (Table~\ref{tab:t3-alignment}, Table~\ref{tab:t3-spec}). However, when $\gamma$ increases from 2 to 4, the accepted-per-proposed fraction drops because whenever an early guessed token is rejected, the remaining guesses in that round get thrown away (Table~\ref{tab:t3-spec}). Even though speculative decoding cuts down the number of target passes per token, the actual measured speedup ($S_\gamma$) is always lower than what the simple math formula ($\hat{S}_\gamma$) predicts (Table~\ref{tab:t3-spec}). Looking at the per-round timing breakdown in Fig.~\ref{fig:t3-roundtime}, this happens because the simple formula ignores real costs like rewinding the KV cache on rejections, sampling residual tokens, prompt prefill, and short answers stopping early at \texttt{<EOS>}.
+\paragraph{When Costs Dominate and Distillation Break-Even.}
+Even though speculative decoding uses fewer target passes, the 0.5B draft is still fairly expensive compared to the 1.5B target ($c=0.843$), while verifying 4 tokens at once costs almost the same as verifying 1 token ($v_4=0.970$) (Table~\ref{tab:t3-spec}). Because of this, running multiple draft passes one after another dominates the round time (Fig.~\ref{fig:t3-roundtime}) and pushes the break-even acceptance bar higher than what the drafts actually achieve, making every speculative setup slower than just running the target model alone ($S_\gamma < 1$; Table~\ref{tab:t3-spec}). Leaving the LoRA adapter unmerged adds even more latency per draft pass (Table~\ref{tab:t3-tasksys}), and short extraction prompts often hit \texttt{<EOS>} before filling a 4-token round (Table~\ref{tab:t3-qualitative}). Finally, once we include the 1,761--2,135 seconds spent training the distilled models (Table~\ref{tab:t3-distill}), distillation never pays for itself against target-only generation, and would take tens of thousands of requests just to break even against the untrained 0.5B draft (Table~\ref{tab:t3-tasksys}).
+% [WRITE PARAGRAPH 2: off- vs on-policy distillation, loss curves and costs (Fig.~\ref{fig:t3-curves}, Table~\ref{tab:t3-distill}) (RQ1)]
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task3/fig_t3_curves.pdf}
+\caption{\textbf{Distillation loss vs.\ teacher-scored tokens} (0--40k) for off-policy (blue) and on-policy (red) forward-KL distillation, seeds 6304 and 6305. (a) Faint: per-update loss (256-token windows); bold: 10-update mean; seed 6305 is drawn wider because the two off-policy seeds are nearly identical ($r{=}0.999$). (b) On-policy minus off-policy smoothed loss for the same seed index (higher on-policy loss reflects its harder, self-generated prefixes).}
+\label{fig:t3-curves}
+\end{figure}
+\input{results/task3/tab_t3_distill.tex}
+
+% [WRITE PARAGRAPH 3: common-prefix alignment, workload/position effects, distributional consistency (Table~\ref{tab:t3-alignment}, Fig.~\ref{fig:t3-align}, Table~\ref{tab:t3-consistency}) (RQ1, RQ2)]
+\input{results/task3/tab_t3_alignment.tex}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task3/fig_t3_align.pdf}
+\caption{\textbf{Alignment by workload and response position} on the supplied target bank: expected one-token acceptance $1{-}$TV (top) and forward KL (bottom) for the original and the four distilled drafts, over position bins $[1,16]$, $[17,32]$, $[33,64]$, $[65,192]$. Panels use their own y-ranges; gaps of about $0.01$ in $1{-}$TV are of the order of seed-to-seed spread.}
+\label{fig:t3-align}
+\end{figure}
+\input{results/task3/tab_t3_consistency.tex}
+
+% [WRITE PARAGRAPH 4: measured vs predicted speedup, break-even acceptance, bootstrap CIs, round-time decomposition (Tables~\ref{tab:t3-spec},~\ref{tab:t3-bootstrap}, Fig.~\ref{fig:t3-roundtime}) (RQ3)]
+\input{results/task3/tab_t3_speculative.tex}
+\input{results/task3/tab_t3_bootstrap.tex}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task3/fig_t3_roundtime.pdf}
+\caption{\textbf{Wall-clock decomposition of a speculative round} (synchronized CUDA timers, 120 prompts) for $\gamma\in\{2,4\}$ and each draft: (a) per round in ms (draft proposals, target verification, accept/residual/bonus sampling, KV rollback/advance); (b) per request, adding prefill and host overhead.}
+\label{fig:t3-roundtime}
+\end{figure}
+
+% [WRITE PARAGRAPH 5: workload dependence, standalone quality, wrapper overhead and amortisation (Table~\ref{tab:t3-tasksys}) (RQ2, RQ4)]
+\input{results/task3/tab_t3_tasksys.tex}
+
+\input{results/task3/tab_t3_qualitative.tex}                                                                   % MOVABLE
+
+\FloatBarrier
+\section{Conclusion}
+% [WRITE YOUR CONCLUSION HERE]
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+
+% =====================================================================================================
+% APPENDIX: SUPPLEMENTARY MATERIAL (Excluded from the 8-page limit)
+% =====================================================================================================
+\section{Task 1: Supplementary Material}
+\label{app:task1}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{results/task1/fig_t1_quality_curves_app.pdf}
+\caption{\textbf{Quality vs.\ resources, pruning separated from quantization.} Top: P1/P2/P3 and 2:4 vs.\ eligible-weight sparsity. Bottom: Q1/Q2/Q3 vs.\ packed model size including scale/zero-point metadata. HellaSwag acc\_norm on the first 512 examples (available for every condition).}
+\label{fig:t1-curves}
+\end{figure}
+
+\input{results/task1/tab_t1_structured_app.tex}   % Step 8: 2:4 vs unstructured
+\input{results/task1/tab_t1_p3grid_app.tex}       % Step 4/9: retained tuning grid, selection effort
+\input{results/task1/tab_t1_q3alloc_app.tex}      % Step 7: exact bit assignment summary
+\input{results/task1/tab_t1_rq1_app.tex}          % Research Question 1: magnitude vs activation vs impact
+\input{results/task1/tab_t1_qual_full_app.tex}    % candidate scores for the fixed qualitative cases
+
+\FloatBarrier
+
+
+
+
+\end{document}

@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{Fixed HellaSwag cases} (validation orders 25, 26, 124, 148, 280, drawn once with seed 6304 from the first 512 IDs before inspecting results): length-normalized prediction of each configuration on identical inputs. \textbf{Bold} = correct; \underline{underlined} = differs from FP16. Per-candidate log-likelihoods for the same cases are in Table~\ref{tab:t1-qual-full} (Appendix).}
+\label{tab:t1-qualitative}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rccccccccccc}
+\toprule
+\textbf{Order} & \textbf{Gold} & \textbf{FP16} & \textbf{P1-50} & \textbf{P2-50} & \textbf{P3-50} & \textbf{Q1-4} & \textbf{Q2-4} & \textbf{Q3-4} & \textbf{Q1-3} & \textbf{Q2-3} & \textbf{Q3-3} \\
+\midrule
+25 & C & D & D & D & D & D & D & D & D & D & D \\
+26 & B & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{B} \\
+124 & B & A & \underline{\textbf{B}} & \underline{\textbf{B}} & \underline{\textbf{B}} & \underline{C} & A & \underline{C} & \underline{C} & A & A \\
+148 & D & \textbf{D} & \textbf{D} & \textbf{D} & \textbf{D} & \textbf{D} & \textbf{D} & \textbf{D} & \textbf{D} & \textbf{D} & \textbf{D} \\
+280 & D & A & A & A & A & \underline{\textbf{D}} & A & A & A & A & A \\
+\bottomrule
+\end{tabular}
+\end{table}

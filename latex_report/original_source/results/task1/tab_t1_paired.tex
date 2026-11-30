@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{Matched-budget checks and paired differences} (first minus second method; 95\% percentile bootstrap, 2{,}000 resamples; PPL: whole evaluation windows resampled, pooled NLL recomputed before exponentiating; HellaSwag: examples resampled, differences in pp). Budget: target (Q2/P2) = achieved (P3/Q3) for zeroed eligible weights (P3) or total packed bytes incl.\ metadata, $o$-proj scales and FP16 excluded parameters (Q3). Each cell: point estimate with 95\% CI below; k = thousands. Negative PPL / positive accuracy favours the first method; ($n$) = HellaSwag examples (2{,}000 for 50\%/Q3, 512 for P3 at 75\%).}
+\label{tab:t1-paired}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Pair ($n$ HS)} & \textbf{Matched budget (target = achieved)} & \textbf{$\Delta$Wiki PPL} & \textbf{$\Delta$C4 PPL} & \textbf{$\Delta$HS acc (pp)} & \textbf{$\Delta$HS acc\_n (pp)} \\
+\midrule
+P3$-$P2, 50\% (2000) & \num{655097856}~zeros & \shortstack{$-$0.21\\ {[}$-$0.27, $-$0.16{]}} & \shortstack{$-$0.14\\ {[}$-$0.18, $-$0.11{]}} & \shortstack{$-$0.50\\ {[}$-$1.05, $+$0.05{]}} & \shortstack{$+$0.10\\ {[}$-$0.55, $+$0.75{]}} \\[2pt]
+P3$-$P2, 75\% (512) & \num{982646784}~zeros & \shortstack{$-38.3$k\\ {[}$-42.9$k, $-34.1$k{]}} & \shortstack{$-41.9$k\\ {[}$-56.4$k, $-30.7$k{]}} & \shortstack{$-$0.20\\ {[}$-$2.54, $+$2.34{]}} & \shortstack{$-$0.59\\ {[}$-$4.49, $+$3.32{]}} \\[2pt]
+Q3$-$Q2, INT4 (2000) & \num{1163164672}~bytes & \shortstack{$+$1.56\\ {[}$+$1.37, $+$1.77{]}} & \shortstack{$+$1.29\\ {[}$+$1.07, $+$1.59{]}} & \shortstack{$-$1.55\\ {[}$-$2.40, $-$0.70{]}} & \shortstack{$-$2.00\\ {[}$-$3.05, $-$1.00{]}} \\[2pt]
+Q3$-$Q2, INT3 (2000) & \num{999390208}~bytes & \shortstack{$+$76.59\\ {[}$+$71.20, $+$82.80{]}} & \shortstack{$+$52.48\\ {[}$+$46.59, $+$59.16{]}} & \shortstack{$-$13.20\\ {[}$-$14.90, $-$11.35{]}} & \shortstack{$-$21.20\\ {[}$-$23.55, $-$19.15{]}} \\[2pt]
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

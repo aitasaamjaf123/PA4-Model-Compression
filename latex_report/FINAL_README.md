@@ -1,0 +1,13 @@
+# Final report
+
+Compile `main.tex` with PDFLaTeX, BibTeX, PDFLaTeX, PDFLaTeX (or `latexmk -pdf main.tex`). `main.pdf` is the compiled submission. The main content occupies pages 1–8; references start on page 9; appendices start on page 10. The course NeurIPS style is unchanged. The original main source, full original table captions, and original Task 2 source are retained under `original_source/` for comparison. The original prose paragraphs were retained, with only cross-reference repairs and layout changes; new text is added for the requested sections and concise evidence summaries. Some captions were shortened in the final layout, and original captions remain in the source snapshot.
+
+## Evidence moved to appendix to meet the 8-page limit
+
+- Task 1: full resource table, calibration-vs-held-out scatter/transfer table, fixed qualitative cases and full candidate scores, supplementary quality curves, structured sparsity and allocation diagnostics. Main retains the full quality table, paired budget/CI table, sensitivity and allocation maps, and numerical resource/calibration/qualitative summaries.
+- Task 2: full numerical-error/backend table, complete KV systems/packing timing table, qualitative generations and masks, plus the supplied supplementary tables. Main retains exact attention latency/memory, MQAR learning and distance/load plots and accuracy/resource table, KV fidelity/CI table and factor plot, and numerical summaries of other required evidence.
+- Task 3: full sampler checks, consistency table, distillation cost table, workload/position figure, paired bootstrap table, workload/quality/wrapper/amortization table, qualitative table and all supplementary assets. Main retains training curves, common-prefix alignment table, speculative execution table, round-time figure, and numerical summaries of additional evidence.
+
+The manual requires main required evidence; these moves are the space trade-off, not a claim that every required plot/table remains in the main body. The report is based on the supplied results and manual, not a rerun of the experiments. No checkpoint or dataset values were invented. Some original prose is broader than the supporting tables (e.g. the K=16 mixed-training failure and the target-vs-speculative consistency gap); concise clarifying sentences were added without rewriting the original paragraphs. The bibliography adds manual-listed method and dataset citations; entries use the bibliographic information available from the manual and existing source.
+
+Revision: moved Task 1 pruning and resource protocol before Task 1 quantization; removed the manual page break between these methods. Recompiled with the existing bibliography; main content remains eight pages.

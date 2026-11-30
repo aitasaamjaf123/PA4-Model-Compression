@@ -1,0 +1,9 @@
+check,sampler,gamma,trials,chi2,dof,p_value,min_expected_count,requirement,passed,max_abs_logit_diff,note
+3-symbol Markov joint (len 3),exact,2.0,100000.0,15.116800104945568,26.0,0.955160525752069,375.0,p>=0.01 (must not reject),True,,
+3-symbol Markov joint (len 3),broken (residual->p),2.0,100000.0,14343.357147018234,26.0,0.0,375.0,p<0.01 (must reject),True,,
+3-symbol Markov joint (len 3),exact,3.0,100000.0,29.912041490226976,26.0,0.27127113113955714,375.0,p>=0.01 (must not reject),True,,
+3-symbol Markov joint (len 3),broken (residual->p),3.0,100000.0,14393.957499184047,26.0,0.0,375.0,p<0.01 (must reject),True,,
+3-symbol Markov joint (len 3),exact,3.0,20000.0,13.540397428833813,14.0,0.48448191321703427,75.0,p>=0.01 (must not reject),True,,
+split-prefill vs full forward (target),KV crop/advance,,,,,,,"allclose atol=0.25, rtol=0.01",True,0.0625,
+split-prefill vs full forward (draft),KV crop/advance,,,,,,,"allclose atol=0.25, rtol=0.01",True,0.173828125,
+"edge cases (variable gamma, max_new, EOS, 0-accept, full+bonus)",real models,,,,,,,all asserts,True,,"edge rounds {'zero_acc': 18, 'full_bonus': 24}, self-spec acc 1.000"

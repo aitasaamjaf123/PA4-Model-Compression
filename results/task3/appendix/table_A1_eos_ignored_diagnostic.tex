@@ -1,0 +1,14 @@
+\begin{tabular}{lllllllll}
+\hline
+mode & config & tokens\_per\_s & mean\_tokens & eos\_rate & trunc\_rate & S\_measured & acc\_per\_examined & target\_passes\_per\_tok \\
+\hline
+eos\_ignored & Target-Only & 24.62 & 64 & 0 & 1 & 1 & -- & -- \\
+eos\_ignored & Original 0.5B & 20.47 & 64 & 0 & 1 & 0.8318 & 0.8918 & 0.2568 \\
+eos\_ignored & Off-Policy (6304) & 20.37 & 64 & 0 & 1 & 0.8281 & 0.8834 & 0.2604 \\
+eos\_ignored & On-Policy (6304) & 20.6 & 64 & 0 & 1 & 0.8362 & 0.8911 & 0.2572 \\
+eos\_aware & Target-Only & 24.63 & 64 & 0 & 1 & 1 & -- & -- \\
+eos\_aware & Original 0.5B & 20.56 & 64 & 0 & 1 & 0.8357 & 0.8918 & 0.2568 \\
+eos\_aware & Off-Policy (6304) & 20.44 & 64 & 0 & 1 & 0.8302 & 0.8834 & 0.2604 \\
+eos\_aware & On-Policy (6304) & 20.61 & 64 & 0 & 1 & 0.8361 & 0.8911 & 0.2572 \\
+\hline
+\end{tabular}

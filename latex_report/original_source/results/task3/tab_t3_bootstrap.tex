@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{rlcc}
+\toprule
+$\gamma$ & Comparison (A vs.\ B) & tokens/s ratio A/B & $\Delta\hat\alpha$ (A$-$B) \\
+\midrule
+2 & Off 6304 vs.\ Original & 1.007 [0.998, 1.016] & +0.0075 [-0.0065, +0.0211] \\
+2 & Off 6305 vs.\ Original & 1.009 [1.000, 1.018]$^{*}$ & +0.0124 [-0.0013, +0.0260] \\
+2 & On 6304 vs.\ Original & 1.009 [1.000, 1.019]$^{*}$ & +0.0126 [-0.0004, +0.0261] \\
+2 & On 6305 vs.\ Original & 1.002 [0.991, 1.013] & +0.0074 [-0.0059, +0.0208] \\
+2 & On vs.\ Off (6304) & 1.002 [0.995, 1.009] & +0.0051 [-0.0055, +0.0156] \\
+2 & On vs.\ Off (6305) & 0.993 [0.986, 1.000] & -0.0049 [-0.0130, +0.0031] \\
+\midrule
+4 & Off 6304 vs.\ Original & 1.006 [0.986, 1.027] & +0.0032 [-0.0097, +0.0161] \\
+4 & Off 6305 vs.\ Original & 1.011 [0.994, 1.030] & +0.0107 [-0.0012, +0.0230] \\
+4 & On 6304 vs.\ Original & 1.018 [0.999, 1.039] & +0.0138 [+0.0011, +0.0270]$^{*}$ \\
+4 & On 6305 vs.\ Original & 1.004 [0.982, 1.027] & +0.0029 [-0.0103, +0.0159] \\
+4 & On vs.\ Off (6304) & 1.012 [0.998, 1.026] & +0.0107 [+0.0013, +0.0206]$^{*}$ \\
+4 & On vs.\ Off (6305) & 0.992 [0.976, 1.009] & -0.0078 [-0.0170, +0.0014] \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Paired bootstrap 95\% CIs over the 120 prompts} (2000 resamples; ratio of total tokens to total time; seeds reported separately). $^{*}$: CI excludes the null (1 for ratios, 0 for differences).}\label{tab:t3-bootstrap}
+\end{table}

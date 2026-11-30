@@ -1,0 +1,658 @@
+[
+  {
+    "prompt_id": "GSM8K-0000",
+    "domain": "math",
+    "draft": "original",
+    "gamma": 4,
+    "n_tokens": 64,
+    "eos": false,
+    "target_passes": 24,
+    "rounds": [
+      {
+        "round": 0,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "Let's calculate the"
+      },
+      {
+        "round": 1,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " total"
+      },
+      {
+        "round": 2,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " number of eggs"
+      },
+      {
+        "round": 3,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " laid"
+      },
+      {
+        "round": 4,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " by Janet's ducks per"
+      },
+      {
+        "round": 5,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " day by sum"
+      },
+      {
+        "round": 6,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "ming up"
+      },
+      {
+        "round": 7,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " the eggs laid and"
+      },
+      {
+        "round": 8,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " those"
+      },
+      {
+        "round": 9,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " sold"
+      },
+      {
+        "round": 10,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": ":\n\n- Eggs laid per"
+      },
+      {
+        "round": 11,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " day: 16"
+      },
+      {
+        "round": 12,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " eggs"
+      },
+      {
+        "round": 13,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "\n- Breakfast eggs"
+      },
+      {
+        "round": 14,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " eaten"
+      },
+      {
+        "round": 15,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " by Janet: 3"
+      },
+      {
+        "round": 16,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " eggs\n- Eggs"
+      },
+      {
+        "round": 17,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " sold"
+      },
+      {
+        "round": 18,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " at"
+      },
+      {
+        "round": 19,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " the farmer"
+      },
+      {
+        "round": 20,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "\u2019s"
+      },
+      {
+        "round": 21,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " market per day: Eggs"
+      },
+      {
+        "round": 22,
+        "proposed": 3,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " laid per"
+      },
+      {
+        "round": 23,
+        "proposed": 1,
+        "accepted": 1,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " day -"
+      }
+    ],
+    "text": "Let's calculate the total number of eggs laid by Janet's ducks per day by summing up the eggs laid and those sold:\n\n- Eggs laid per day: 16 eggs\n- Breakfast eggs eaten by Janet: 3 eggs\n- Eggs sold at the farmer\u2019s market per day: Eggs laid per day -"
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "domain": "math",
+    "draft": "off_6304",
+    "gamma": 4,
+    "n_tokens": 64,
+    "eos": false,
+    "target_passes": 23,
+    "rounds": [
+      {
+        "round": 0,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "Let's calculate the"
+      },
+      {
+        "round": 1,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " total"
+      },
+      {
+        "round": 2,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " number of eggs"
+      },
+      {
+        "round": 3,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " laid"
+      },
+      {
+        "round": 4,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " by Janet's ducks per"
+      },
+      {
+        "round": 5,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " day by sum"
+      },
+      {
+        "round": 6,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "ming up"
+      },
+      {
+        "round": 7,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " the eggs laid and"
+      },
+      {
+        "round": 8,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " the eggs used"
+      },
+      {
+        "round": 9,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " for different"
+      },
+      {
+        "round": 10,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " purposes"
+      },
+      {
+        "round": 11,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": ":\n\n1"
+      },
+      {
+        "round": 12,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": ". Total"
+      },
+      {
+        "round": 13,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " eggs laid by ducks per"
+      },
+      {
+        "round": 14,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " day: 16"
+      },
+      {
+        "round": 15,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " eggs\n"
+      },
+      {
+        "round": 16,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "2. Eggs"
+      },
+      {
+        "round": 17,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " eaten for"
+      },
+      {
+        "round": 18,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " breakfast by Janet"
+      },
+      {
+        "round": 19,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": ": She"
+      },
+      {
+        "round": 20,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " eats 3 eggs per"
+      },
+      {
+        "round": 21,
+        "proposed": 3,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " day for"
+      },
+      {
+        "round": 22,
+        "proposed": 1,
+        "accepted": 1,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " breakfast.\n"
+      }
+    ],
+    "text": "Let's calculate the total number of eggs laid by Janet's ducks per day by summing up the eggs laid and the eggs used for different purposes:\n\n1. Total eggs laid by ducks per day: 16 eggs\n2. Eggs eaten for breakfast by Janet: She eats 3 eggs per day for breakfast.\n"
+  },
+  {
+    "prompt_id": "GSM8K-0000",
+    "domain": "math",
+    "draft": "on_6304",
+    "gamma": 4,
+    "n_tokens": 64,
+    "eos": false,
+    "target_passes": 23,
+    "rounds": [
+      {
+        "round": 0,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "Let's calculate the"
+      },
+      {
+        "round": 1,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " total"
+      },
+      {
+        "round": 2,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " number of eggs"
+      },
+      {
+        "round": 3,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " laid"
+      },
+      {
+        "round": 4,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " by Janet's ducks per"
+      },
+      {
+        "round": 5,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " day by sum"
+      },
+      {
+        "round": 6,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "ming the eggs"
+      },
+      {
+        "round": 7,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " that"
+      },
+      {
+        "round": 8,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " she eats"
+      },
+      {
+        "round": 9,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " and sells"
+      },
+      {
+        "round": 10,
+        "proposed": 4,
+        "accepted": 2,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": ":\n\n- Total"
+      },
+      {
+        "round": 11,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " eggs laid"
+      },
+      {
+        "round": 12,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": " per day: 1"
+      },
+      {
+        "round": 13,
+        "proposed": 4,
+        "accepted": 1,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "6 eggs"
+      },
+      {
+        "round": 14,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": "\n"
+      },
+      {
+        "round": 15,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": "- Eggs sold per day"
+      },
+      {
+        "round": 16,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": ": 16 eggs"
+      },
+      {
+        "round": 17,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " -"
+      },
+      {
+        "round": 18,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " 4 (for"
+      },
+      {
+        "round": 19,
+        "proposed": 4,
+        "accepted": 0,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " friends"
+      },
+      {
+        "round": 20,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": ") = 12"
+      },
+      {
+        "round": 21,
+        "proposed": 4,
+        "accepted": 3,
+        "rejected": true,
+        "bonus": false,
+        "emitted_text": " eggs\n- Eggs"
+      },
+      {
+        "round": 22,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": false,
+        "bonus": false,
+        "emitted_text": " eaten"
+      }
+    ],
+    "text": "Let's calculate the total number of eggs laid by Janet's ducks per day by summing the eggs that she eats and sells:\n\n- Total eggs laid per day: 16 eggs\n- Eggs sold per day: 16 eggs - 4 (for friends) = 12 eggs\n- Eggs eaten"
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "domain": "shifted",
+    "draft": "original",
+    "gamma": 4,
+    "n_tokens": 2,
+    "eos": true,
+    "target_passes": 1,
+    "rounds": [
+      {
+        "round": 0,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": "October<|im_end|>"
+      }
+    ],
+    "text": "October<|im_end|>"
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "domain": "shifted",
+    "draft": "off_6304",
+    "gamma": 4,
+    "n_tokens": 2,
+    "eos": true,
+    "target_passes": 1,
+    "rounds": [
+      {
+        "round": 0,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": "October<|im_end|>"
+      }
+    ],
+    "text": "October<|im_end|>"
+  },
+  {
+    "prompt_id": "SHORT-shifted-0000",
+    "domain": "shifted",
+    "draft": "on_6304",
+    "gamma": 4,
+    "n_tokens": 2,
+    "eos": true,
+    "target_passes": 1,
+    "rounds": [
+      {
+        "round": 0,
+        "proposed": 4,
+        "accepted": 4,
+        "rejected": false,
+        "bonus": true,
+        "emitted_text": "October<|im_end|>"
+      }
+    ],
+    "text": "October<|im_end|>"
+  }
+]

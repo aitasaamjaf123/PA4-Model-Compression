@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Prefix bank (\#pos.\ $[1,64]/[65,192]$) & Draft & $D_{\mathrm{KL}}(p\|q)$ & $D_{\mathrm{KL}}(q\|p)$ & TV & $1{-}$TV & Greedy & $D_{\mathrm{KL}}(p\|q)$ & $1{-}$TV \\
+\midrule
+\multirow{3}{*}{\parbox{3.3cm}{target bank (supplied)\\{\scriptsize(2682/1046 pos.)}}} & Original & 0.224 & 0.254 & 0.143 & 0.857 & 0.865 & 0.194 & 0.877 \\
+ & Off-Policy & 0.183{\scriptsize$\pm$0.000} & 0.230{\scriptsize$\pm$0.000} & 0.134{\scriptsize$\pm$0.000} & 0.866{\scriptsize$\pm$0.000} & 0.877{\scriptsize$\pm$0.002} & 0.175{\scriptsize$\pm$0.001} & 0.878{\scriptsize$\pm$0.000} \\
+ & On-Policy & 0.182{\scriptsize$\pm$0.001} & 0.255{\scriptsize$\pm$0.013} & 0.140{\scriptsize$\pm$0.003} & 0.860{\scriptsize$\pm$0.003} & 0.874{\scriptsize$\pm$0.009} & 0.168{\scriptsize$\pm$0.000} & 0.872{\scriptsize$\pm$0.001} \\
+\midrule
+\multirow{3}{*}{\parbox{3.3cm}{original-draft bank (supplied)\\{\scriptsize(2691/1230 pos.)}}} & Original & 0.291 & 0.287 & 0.169 & 0.831 & 0.834 & 0.308 & 0.816 \\
+ & Off-Policy & 0.243{\scriptsize$\pm$0.001} & 0.261{\scriptsize$\pm$0.001} & 0.158{\scriptsize$\pm$0.000} & 0.842{\scriptsize$\pm$0.000} & 0.846{\scriptsize$\pm$0.002} & 0.276{\scriptsize$\pm$0.001} & 0.821{\scriptsize$\pm$0.000} \\
+ & On-Policy & 0.228{\scriptsize$\pm$0.001} & 0.271{\scriptsize$\pm$0.009} & 0.159{\scriptsize$\pm$0.001} & 0.841{\scriptsize$\pm$0.001} & 0.847{\scriptsize$\pm$0.003} & 0.252{\scriptsize$\pm$0.002} & 0.820{\scriptsize$\pm$0.000} \\
+\midrule
+\multirow{3}{*}{\parbox{3.3cm}{exact-speculative bank (ours)\\{\scriptsize(2413/993 pos.)}}} & Original & 0.201 & 0.227 & 0.127 & 0.873 & 0.873 & 0.116 & 0.923 \\
+ & Off-Policy & 0.164{\scriptsize$\pm$0.000} & 0.202{\scriptsize$\pm$0.000} & 0.116{\scriptsize$\pm$0.000} & 0.884{\scriptsize$\pm$0.000} & 0.887{\scriptsize$\pm$0.001} & 0.105{\scriptsize$\pm$0.000} & 0.920{\scriptsize$\pm$0.000} \\
+ & On-Policy & 0.160{\scriptsize$\pm$0.001} & 0.222{\scriptsize$\pm$0.007} & 0.120{\scriptsize$\pm$0.001} & 0.880{\scriptsize$\pm$0.001} & 0.886{\scriptsize$\pm$0.001} & 0.108{\scriptsize$\pm$0.003} & 0.913{\scriptsize$\pm$0.001} \\
+\midrule
+\multirow{3}{*}{\parbox{3.3cm}{own rollouts: Off-Policy (6304)\\{\scriptsize(2473/1025 pos.)}}} & Original & 0.272 & 0.285 & 0.154 & 0.846 & 0.845 & 0.215 & 0.875 \\
+ & Off-Policy & 0.221{\scriptsize$\pm$0.000} & 0.248{\scriptsize$\pm$0.000} & 0.141{\scriptsize$\pm$0.000} & 0.859{\scriptsize$\pm$0.000} & 0.862{\scriptsize$\pm$0.001} & 0.189{\scriptsize$\pm$0.002} & 0.878{\scriptsize$\pm$0.001} \\
+ & On-Policy & 0.209{\scriptsize$\pm$0.003} & 0.264{\scriptsize$\pm$0.007} & 0.143{\scriptsize$\pm$0.000} & 0.857{\scriptsize$\pm$0.000} & 0.858{\scriptsize$\pm$0.002} & 0.176{\scriptsize$\pm$0.002} & 0.874{\scriptsize$\pm$0.000} \\
+\midrule
+\multirow{3}{*}{\parbox{3.3cm}{own rollouts: On-Policy (6304)\\{\scriptsize(2379/1013 pos.)}}} & Original & 0.246 & 0.253 & 0.146 & 0.854 & 0.854 & 0.260 & 0.847 \\
+ & Off-Policy & 0.212{\scriptsize$\pm$0.000} & 0.230{\scriptsize$\pm$0.001} & 0.137{\scriptsize$\pm$0.000} & 0.863{\scriptsize$\pm$0.000} & 0.867{\scriptsize$\pm$0.001} & 0.236{\scriptsize$\pm$0.002} & 0.851{\scriptsize$\pm$0.001} \\
+ & On-Policy & 0.200{\scriptsize$\pm$0.002} & 0.243{\scriptsize$\pm$0.006} & 0.138{\scriptsize$\pm$0.001} & 0.862{\scriptsize$\pm$0.001} & 0.869{\scriptsize$\pm$0.001} & 0.216{\scriptsize$\pm$0.004} & 0.849{\scriptsize$\pm$0.002} \\
+\bottomrule
+\end{tabular}
+}
+\caption{\textbf{Common-prefix alignment.} Forward/reverse KL, TV, expected acceptance and greedy agreement on the same saved positions. Distilled rows report mean and seed dispersion; long responses use positions 65--192.}\label{tab:t3-alignment}
+\end{table}

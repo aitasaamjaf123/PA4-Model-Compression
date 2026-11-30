@@ -1,0 +1,14 @@
+\begin{tabular}{llllllllllll}
+\hline
+check & sampler & gamma & trials & chi2 & dof & p\_value & min\_expected\_count & requirement & passed & max\_abs\_logit\_diff & note \\
+\hline
+3-symbol Markov joint (len 3) & exact & 2 & 1e+05 & 15.12 & 26 & 0.9552 & 375 & p>=0.01 (must not reject) & True & -- & -- \\
+3-symbol Markov joint (len 3) & broken (residual->p) & 2 & 1e+05 & 1.434e+04 & 26 & 0 & 375 & p<0.01 (must reject) & True & -- & -- \\
+3-symbol Markov joint (len 3) & exact & 3 & 1e+05 & 29.91 & 26 & 0.2713 & 375 & p>=0.01 (must not reject) & True & -- & -- \\
+3-symbol Markov joint (len 3) & broken (residual->p) & 3 & 1e+05 & 1.439e+04 & 26 & 0 & 375 & p<0.01 (must reject) & True & -- & -- \\
+3-symbol Markov joint (len 3) & exact & 3 & 2e+04 & 13.54 & 14 & 0.4845 & 75 & p>=0.01 (must not reject) & True & -- & -- \\
+split-prefill vs full forward (target) & KV crop/advance & -- & -- & -- & -- & -- & -- & allclose atol=0.25, rtol=0.01 & True & 0.0625 & -- \\
+split-prefill vs full forward (draft) & KV crop/advance & -- & -- & -- & -- & -- & -- & allclose atol=0.25, rtol=0.01 & True & 0.1738 & -- \\
+edge cases (variable gamma, max\_new, EOS, 0-accept, full+bonus) & real models & -- & -- & -- & -- & -- & -- & all asserts & True & -- & edge rounds {'zero\_acc': 18, 'full\_bonus': 24}, self-spec acc 1.000 \\
+\hline
+\end{tabular}

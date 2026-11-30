@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\centering
+\caption{\textbf{Q3 mixed-precision allocations} (196 projection units). Packed bytes equal the Q2 uniform budget exactly; counts of units at 2/3/4/8 bits; mean bit width per projection type over layers. Exact per-unit bit assignments are saved in \texttt{artifacts/q3\_alloc\_int*.json}.}
+\label{tab:t1-q3alloc}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrccccccccc}
+\toprule
+\textbf{Budget} & \textbf{Packed bytes} & \textbf{\#2/3/4/8} & \textbf{Mean} & \textbf{q} & \textbf{k} & \textbf{v} & \textbf{o} & \textbf{gate} & \textbf{up} & \textbf{down} \\
+\midrule
+INT4 & \num{1163164672} & 1 / 33 / 148 / 14 & 4.11 & 4.00 & 4.00 & 5.11 & 3.61 & 4.71 & 4.11 & 3.21 \\
+INT3 & \num{999390208} & 41 / 89 / 66 / 0 & 3.13 & 3.39 & 3.75 & 3.32 & 2.43 & 3.39 & 3.32 & 2.29 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

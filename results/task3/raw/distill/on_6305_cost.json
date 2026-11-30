@@ -1,0 +1,38 @@
+{
+  "method": "on",
+  "seed": 6305,
+  "params": {
+    "trainable_lora": 1081344,
+    "frozen_base": 494032768,
+    "total": 495114112
+  },
+  "consumed": {
+    "math": 30000,
+    "short": 10000
+  },
+  "n_updates": 136,
+  "skipped_updates": 0,
+  "n_presentations": 831,
+  "n_truncated_rollouts": 2,
+  "time": {
+    "teacher_generation": 0.0,
+    "student_rollout": 1967.7235214690163,
+    "teacher_scoring": 43.418365318972974,
+    "student_fwd_bwd_opt": 119.56516778098921
+  },
+  "merge_s": 0.018791978000081144,
+  "merged_save_s": 0.5898386630015011,
+  "train_wall_s": 2131.606658898,
+  "peak_vram_gb": 5.891349792480469,
+  "merge_check": {
+    "max_abs_logit_diff": 0.1591796875,
+    "max_abs_prob_diff": 0.01511847972869873,
+    "within_tol": false,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "strict_lt_atol": false
+  },
+  "mean_resp_len": 48.22141997593261,
+  "eos_terminations": 519,
+  "total_upfront_s": 2130.7258465469786
+}

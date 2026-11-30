@@ -1,0 +1,35 @@
+\begin{table}[H]
+\centering\scriptsize
+\textbf{(a) Aligned prefix-level disagreements} (same prefix; top-1 next token and probability)
+
+\begin{tabular}{lrp{3.6cm}ccc}
+\toprule
+Prompt & pos. & Prefix tail & Teacher & Off 6304 & On 6304 \\
+\midrule
+familiar-0025 & 44 & \texttt{...mber of crates purchased: **4039**} & <EOS> 0.94 & . 0.48 & <EOS> 0.82 \\
+shifted-0020 & 48 & \texttt{...ided: /  / 1. Country Code: **DE**} & <EOS> 0.94 & (ws) 0.46 & <EOS> 0.44 \\
+familiar-0004 & 61 & \texttt{...nts clearly stated quantity in the} & invoice 0.80 & invoice 0.46 & context 0.59 \\
+shifted-0026 & 57 & \texttt{...\_code = "FR" / flag\_format = "\%b \%} & d 0.99 & d 0.54 & Y 0.65 \\
+G0020 & 126 & \texttt{... 300 \textbackslash\{\}text\{ pencils\}\textbackslash\{\}). /  / Next,} & step 0.41 & we 0.53 & we 0.33 \\
+G0035 & 54 & \texttt{...Number of days rented per month = } & 1 0.96 & 1 0.77 & 1 0.52 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\textbf{(b) Matched-prompt speculative traces}
+
+\begin{tabular}{llrrl}
+\toprule
+Prompt & Draft & tokens & target passes & accepted of $\gamma{=}4$ per round \\
+\midrule
+GSM8K-0000 & Original 0.5B & 64 & 24 & 3,0,2,0,4,2,1,3,0,0,\ldots \\
+GSM8K-0000 & Off-Policy (6304) & 64 & 23 & 3,0,2,0,4,2,1,3,2,1,\ldots \\
+GSM8K-0000 & On-Policy (6304) & 64 & 23 & 3,0,2,0,4,2,2,0,1,1,\ldots \\
+\midrule
+SHORT-shifted-0000 & Original 0.5B & 2 & 1 & 4 \\
+SHORT-shifted-0000 & Off-Policy (6304) & 2 & 1 & 4 \\
+SHORT-shifted-0000 & On-Policy (6304) & 2 & 1 & 4 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Qualitative cases.} (a) Prefixes with the largest off-/on-policy gap in TV on the supplied target bank; the teacher often ends the answer (\texttt{<EOS>}) where the drafts continue, and the two drafts disagree with each other. (b) Same prompt and seed: a long math derivation shows rounds with 0 and $\gamma$ accepted tokens, while a held-out extraction answer finishes in one fully accepted round.}\label{tab:t3-qualitative}
+\end{table}

@@ -1,0 +1,10 @@
+\begin{tabular}{llllllllllllllllll}
+\hline
+method & seed & trainable\_lora\_params & frozen\_params & tokens\_math & tokens\_short & optimizer\_updates & skipped\_overflow\_updates & truncated\_rollouts & teacher\_rollout\_s & student\_rollout\_s & teacher\_scoring\_s & student\_fwd\_bwd\_opt\_s & merge\_s & total\_upfront\_s & train\_loop\_wall\_s & peak\_vram\_gb & merge\_max\_abs\_logit\_diff \\
+\hline
+off-policy & 6304 & 1081344 & 494032768 & 30000 & 10000 & 137 & 0 & 2 & 1610 & 0 & 37.19 & 113.7 & 0.01754 & 1761 & 151.6 & 4.96 & 0.2188 \\
+off-policy & 6305 & 1081344 & 494032768 & 30000 & 10000 & 137 & 0 & 2 & 1610 & 0 & 37.26 & 113.7 & 0.01751 & 1761 & 151.6 & 5.89 & 0.1406 \\
+on-policy & 6304 & 1081344 & 494032768 & 30000 & 10000 & 139 & 0 & 2 & 0 & 1974 & 43.02 & 118.5 & 0.01852 & 2135 & 2136 & 6.819 & 0.2031 \\
+on-policy & 6305 & 1081344 & 494032768 & 30000 & 10000 & 136 & 0 & 2 & 0 & 1968 & 43.42 & 119.6 & 0.01879 & 2131 & 2132 & 5.891 & 0.1592 \\
+\hline
+\end{tabular}

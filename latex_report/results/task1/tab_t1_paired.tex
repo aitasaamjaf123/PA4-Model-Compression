@@ -1,6 +1,6 @@
-\begin{table}[!t]
+\begin{table}[H]
 \centering
-\caption{\textbf{Matched-budget checks and paired differences} (first minus second method; 95\% percentile bootstrap, 2{,}000 resamples; PPL: whole evaluation windows resampled, pooled NLL recomputed before exponentiating; HellaSwag: examples resampled, differences in pp). Budget: target (Q2/P2) = achieved (P3/Q3) for zeroed eligible weights (P3) or total packed bytes incl.\ metadata, $o$-proj scales and FP16 excluded parameters (Q3). Each cell: point estimate with 95\% CI below; k = thousands. Negative PPL / positive accuracy favours the first method; ($n$) = HellaSwag examples (2{,}000 for 50\%/Q3, 512 for P3 at 75\%).}
+\caption{\textbf{Matched-budget checks and paired differences.} 95\% bootstrap CI (2,000 resamples; windows for PPL, examples for HS). Budget is zeroed eligible weights or packed bytes; negative PPL/positive HS favours first method.}
 \label{tab:t1-paired}
 \scriptsize
 \setlength{\tabcolsep}{3pt}

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrcccccc}
+\toprule
+Workload & Positions & \#pos. & Orig.\ $1{-}$TV & Orig.\ $D_{\mathrm{KL}}$ & Off $1{-}$TV & Off $D_{\mathrm{KL}}$ & On $1{-}$TV & On $D_{\mathrm{KL}}$ \\
+\midrule
+Math & [1,64] & 1920 & 0.878 & 0.174 & 0.881{\scriptsize$\pm$0.000} & 0.150{\scriptsize$\pm$0.001} & 0.876{\scriptsize$\pm$0.002} & 0.150{\scriptsize$\pm$0.000} \\
+Math & [65,192] & 929 & 0.887 & 0.172 & 0.886{\scriptsize$\pm$0.000} & 0.161{\scriptsize$\pm$0.001} & 0.880{\scriptsize$\pm$0.001} & 0.156{\scriptsize$\pm$0.000} \\
+Familiar extr. & [1,64] & 479 & 0.793 & 0.361 & 0.842{\scriptsize$\pm$0.001} & 0.202{\scriptsize$\pm$0.001} & 0.832{\scriptsize$\pm$0.005} & 0.212{\scriptsize$\pm$0.005} \\
+Familiar extr. & [65,192] & 69 & 0.764 & 0.439 & 0.785{\scriptsize$\pm$0.002} & 0.321{\scriptsize$\pm$0.007} & 0.784{\scriptsize$\pm$0.004} & 0.309{\scriptsize$\pm$0.009} \\
+Held-out extr. & [1,64] & 283 & 0.818 & 0.335 & 0.804{\scriptsize$\pm$0.001} & 0.377{\scriptsize$\pm$0.001} & 0.803{\scriptsize$\pm$0.011} & 0.348{\scriptsize$\pm$0.000} \\
+Held-out extr. & [65,192] & 48 & 0.852 & 0.257 & 0.853{\scriptsize$\pm$0.002} & 0.223{\scriptsize$\pm$0.004} & 0.853{\scriptsize$\pm$0.005} & 0.203{\scriptsize$\pm$0.009} \\
+\bottomrule
+\end{tabular}
+}
+\caption{\textbf{Workload $\times$ position strata} on the supplied target bank (mean$\pm$sd over seeds for Off/On). Familiar-template gains do not carry over to held-out templates; the $[65,192]$ extraction strata contain few positions.}\label{tab:t3-align-domain-app}
+\end{table}

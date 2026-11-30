@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering\scriptsize
+\begin{tabular}{llccccccc}
+\toprule
+Mode & Config & tok/s & mean tokens & EOS rate & trunc.\ rate & $S_4$ & $\hat\alpha$ & tgt pass/tok \\
+\midrule
+EOS ignored & Target-Only & 24.62 & 64 & 0.00 & 1.00 & 1.000 & -- & -- \\
+EOS ignored & Original 0.5B & 20.47 & 64 & 0.00 & 1.00 & 0.832 & 0.892 & 0.257 \\
+EOS ignored & Off-Policy (6304) & 20.37 & 64 & 0.00 & 1.00 & 0.828 & 0.883 & 0.260 \\
+EOS ignored & On-Policy (6304) & 20.60 & 64 & 0.00 & 1.00 & 0.836 & 0.891 & 0.257 \\
+\midrule
+EOS-aware & Target-Only & 24.63 & 64 & 0.00 & 1.00 & 1.000 & -- & -- \\
+EOS-aware & Original 0.5B & 20.56 & 64 & 0.00 & 1.00 & 0.836 & 0.892 & 0.257 \\
+EOS-aware & Off-Policy (6304) & 20.44 & 64 & 0.00 & 1.00 & 0.830 & 0.883 & 0.260 \\
+EOS-aware & On-Policy (6304) & 20.61 & 64 & 0.00 & 1.00 & 0.836 & 0.891 & 0.257 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Fixed-64-token diagnostic} (24 math prompts, $\gamma{=}4$). On math, 64 tokens never reach EOS, so ignoring EOS leaves throughput unchanged (EOS effects arise only on short-form prompts).}\label{tab:t3-eos-app}
+\end{table}

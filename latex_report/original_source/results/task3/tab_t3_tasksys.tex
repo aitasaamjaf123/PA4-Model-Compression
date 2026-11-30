@@ -1,0 +1,62 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\textbf{(a) Speculative speedup $S_\gamma$ / acceptance $\hat\alpha$ by workload}
+
+\begin{tabular}{rlccccc}
+\toprule
+$\gamma$ & Workload & Original & Off 6304 & Off 6305 & On 6304 & On 6305 \\
+\midrule
+2 & Math & 0.81/0.88 & 0.81/0.88 & 0.81/0.88 & 0.81/0.88 & 0.81/0.87 \\
+2 & Familiar extr. & 0.73/0.79 & 0.77/0.85 & 0.77/0.86 & 0.78/0.87 & 0.78/0.88 \\
+2 & Held-out extr. & 0.74/0.81 & 0.74/0.80 & 0.74/0.80 & 0.74/0.80 & 0.73/0.81 \\
+2 & All & 0.80/0.86 & 0.80/0.87 & 0.80/0.87 & 0.80/0.88 & 0.80/0.87 \\
+\midrule
+4 & Math & 0.84/0.89 & 0.83/0.89 & 0.83/0.89 & 0.84/0.89 & 0.83/0.89 \\
+4 & Familiar extr. & 0.68/0.82 & 0.72/0.88 & 0.73/0.90 & 0.74/0.91 & 0.74/0.87 \\
+4 & Held-out extr. & 0.66/0.83 & 0.63/0.79 & 0.64/0.81 & 0.65/0.84 & 0.65/0.81 \\
+4 & All & 0.80/0.88 & 0.80/0.88 & 0.81/0.89 & 0.81/0.89 & 0.80/0.88 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\textbf{(b) Standalone student quality} (T=1, 60 prompts each; SE $\approx$ 6 pp)
+
+\begin{tabular}{lccccc}
+\toprule
+Draft & Math acc.\ (\%) & Math trunc.\ (\%) & Extr.\ exact (\%) & Extr.\ format (\%) & Extr.\ trunc.\ (\%) \\
+\midrule
+Original 0.5B & 38.3 & 6.7 & 61.7 & 61.7 & 20.0 \\
+Off-Policy (6304) & 31.7 & 10.0 & 65.0 & 66.7 & 11.7 \\
+Off-Policy (6305) & 30.0 & 11.7 & 66.7 & 66.7 & 13.3 \\
+On-Policy (6304) & 28.3 & 26.7 & 66.7 & 66.7 & 13.3 \\
+On-Policy (6305) & 21.7 & 25.0 & 56.7 & 56.7 & 16.7 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\textbf{(c) Adapter wrapper overhead} (Off-Policy 6304, $\gamma{=}4$, 24 prompts)
+
+\begin{tabular}{lccccc}
+\toprule
+Draft variant & ms / draft pass & isolated step (ms) & tok/s & $\hat\alpha$ & max$|\Delta$logit$|$ \\
+\midrule
+Merged FP16 (primary) & 32.7 & 34.6 & 19.07 & 0.864 & 0.219 \\
+Unmerged LoRA wrapper & 47.2 & 48.0 & 14.06 & 0.855 & 0.219 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\textbf{(d) Amortisation, $\gamma{=}4$} (per request = one 64-token generation)
+
+\begin{tabular}{lcccc}
+\toprule
+Draft & upfront (s) & saving vs.\ Original (ms/req) & $N^*$ vs.\ Original & $N^*$ vs.\ Target-Only \\
+\midrule
+Off-Policy (6304) & 1761 & +97 & $1.8\times10^{4}$ & none (-309 ms/req) \\
+Off-Policy (6305) & 1761 & +129 & $1.4\times10^{4}$ & none (-277 ms/req) \\
+On-Policy (6304) & 2135 & +108 & $2.0\times10^{4}$ & none (-298 ms/req) \\
+On-Policy (6305) & 2131 & +32 & $6.6\times10^{4}$ & none (-374 ms/req) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Workload, standalone quality, wrapper overhead and amortisation.} (a) cells are $S_\gamma$/$\hat\alpha$; 120 runs per math cell, 60 per extraction cell. (b) standalone sampling without verification (512-token cap for math, 32 for extraction; extraction format = single-token answer). (c) per-pass draft latency of the wrapper vs.\ merged weights. (d) $N^*$: requests needed to repay the upfront cost; the savings vs.\ Original are within bootstrap noise (Table~\ref{tab:t3-bootstrap}); at $\gamma{=}2$ every saving is negative, and no draft ever beats target-only.}\label{tab:t3-tasksys}
+\end{table}

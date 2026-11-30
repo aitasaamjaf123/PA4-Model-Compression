@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{rlcccccccc}
+\toprule
+$\gamma$ & Draft & draft (ms) & verify (ms) & accept (ms) & rollback/adv.\ (ms) & round total (ms) & prefill (ms/req) & host (ms/req) & tokens/round \\
+\midrule
+2 & Original 0.5B & 64.8 & 38.2 & 0.55 & 22.8 & 126.3 & 81 & 0 & 2.53 \\
+2 & Off-Policy (6304) & 64.8 & 38.2 & 0.55 & 24.0 & 127.5 & 81 & 0 & 2.59 \\
+2 & Off-Policy (6305) & 64.9 & 38.3 & 0.55 & 24.1 & 127.8 & 81 & 0 & 2.58 \\
+2 & On-Policy (6304) & 64.8 & 38.2 & 0.55 & 24.3 & 127.9 & 82 & 0 & 2.60 \\
+2 & On-Policy (6305) & 64.5 & 38.2 & 0.55 & 23.4 & 126.6 & 81 & 0 & 2.54 \\
+\midrule
+4 & Original 0.5B & 127.1 & 38.4 & 0.58 & 17.8 & 183.8 & 81 & 0 & 3.74 \\
+4 & Off-Policy (6304) & 126.4 & 38.4 & 0.57 & 17.9 & 183.3 & 81 & 0 & 3.72 \\
+4 & Off-Policy (6305) & 127.1 & 38.5 & 0.58 & 18.1 & 184.3 & 81 & 0 & 3.75 \\
+4 & On-Policy (6304) & 126.3 & 38.4 & 0.57 & 18.8 & 184.0 & 81 & 0 & 3.84 \\
+4 & On-Policy (6305) & 127.0 & 38.4 & 0.58 & 18.0 & 184.0 & 81 & 0 & 3.73 \\
+\midrule
+--- & Target-only decode (1643\,ms/request) & \multicolumn{8}{l}{41.0 ms per output token (end-to-end)} \\
+\bottomrule
+\end{tabular}
+}
+\caption{\textbf{Four-part per-round timing decomposition} (synchronized timers, repetition 0, 120 prompts) with prefill and host overhead per request. Draft proposal cost scales with $\gamma$ ($\approx$32~ms per pass); the cache-advance pass after fully accepted rounds sits in the rollback column. Tokens per round $\times$ target ms/token vs.\ round total reproduces the measured $S_\gamma\approx0.8$. Warm-up is excluded from all timings.}\label{tab:t3-time-app}
+\end{table}
